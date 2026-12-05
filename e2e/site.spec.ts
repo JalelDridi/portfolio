@@ -241,7 +241,7 @@ test("the changelog lists version 4.0.0, Episodes, first", async ({ page }) => {
   );
 });
 
-test("an episode opens its case study, which links out", async ({ page }) => {
+test("an episode opens its case study", async ({ page }) => {
   await page.goto("/");
   await page
     .getByRole("navigation", { name: "Episodes" })
@@ -255,12 +255,25 @@ test("an episode opens its case study, which links out", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "What I built" }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Open Deal Grader" }),
-  ).toHaveAttribute("href", "https://grade.offa.com");
+  // Deal Grader and Offa.com are offline: nothing links out to them.
+  await expect(page.locator('a[href*="offa.com"]')).toHaveCount(0);
 
   await page.getByRole("link", { name: "All episodes" }).click();
   await expect(page).toHaveURL(/:\d+\/$/);
+});
+
+test("no link points to an offa.com host", async ({ page }) => {
+  for (const path of ["/", "/about", "/work/deal-grader", "/work/spyder"]) {
+    await page.goto(path);
+    const hosts = await page
+      .locator("a[href]")
+      .evaluateAll((links) =>
+        links.map((link) => new URL((link as HTMLAnchorElement).href).hostname),
+      );
+    expect(
+      hosts.filter((host) => host === "offa.com" || host.endsWith(".offa.com")),
+    ).toEqual([]);
+  }
 });
 
 test("an episode page opens with its file name, title and a way back", async ({

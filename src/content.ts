@@ -639,7 +639,7 @@ export const projects: Project[] = [
       src: "/work/deal-grader-report.jpg",
       alt: "A Deal Grader report: a score of 77 out of 100 labelled Strong Exit, a score breakdown, price against the market, and nearby off-market deals",
       caption:
-        "A public report page. The score updates live as the price and down payment sliders move.",
+        "A public report page. The score updated live as the price and down payment sliders moved.",
       width: 1440,
       height: 900,
       frame: "browser",
@@ -681,19 +681,16 @@ export const projects: Project[] = [
     company: "Offa.com",
     year: "2026",
     summary:
-      "A public tool that scores any US real-estate deal in about 30 seconds.",
-    why: "A free public tool that scores a US real-estate deal in about 30 seconds, built to bring investors to Offa's marketplace.",
+      "A public tool, built and launched at Offa.com, that scored any US real-estate deal in about 30 seconds.",
+    why: "A free public tool that scored a US real-estate deal in about 30 seconds, built to bring investors to Offa's marketplace.",
     built: [
-      "Interactive underwriting inputs with a score that updates as you type.",
+      "Interactive underwriting inputs with a score that updated as you typed.",
       "Address autocomplete and a map of nearby off-market listings, connected to live marketplace data.",
-      "Shareable report pages that search engines can index.",
-      "Hardened for a public launch: it degrades gracefully when a data source is down, blocks abuse and validates US addresses.",
+      "Shareable report pages that search engines could index.",
+      "Hardened for a public launch: it degraded gracefully when a data source was down, blocked abuse and validated US addresses.",
     ],
     stack: ["React", "TypeScript", "Node.js", "Google Places API", "AWS"],
-    links: [
-      { label: "Open Deal Grader", href: "https://grade.offa.com" },
-      { label: "Offa.com", href: "https://offa.com" },
-    ],
+    links: [],
     visual: {
       kind: "image",
       src: "/work/deal-grader.png",
@@ -762,7 +759,7 @@ export const projects: Project[] = [
     outcome:
       "14,000+ messages a week at 99.99% delivery reliability, with 35% less CRM dependency and 20% lower delivery cost.",
     stack: ["NestJS", "Prisma", "PostgreSQL", "React"],
-    links: [{ label: "Offa.com", href: "https://offa.com" }],
+    links: [],
     visual: {
       kind: "diagram",
       diagram: {
@@ -1100,7 +1097,6 @@ export const experience = [
   {
     role: "Software Engineer",
     company: "Offa.com",
-    href: "https://offa.com",
     detail: "US real-estate marketplace · fully remote",
     period: "Jan 2026 – Jun 2026",
     door: { motif: "rows", paint: "night" } satisfies Door,
