@@ -390,7 +390,7 @@ export const projects: Project[] = [
       src: "/work/potluck-how-it-works.jpg",
       alt: "Potluck's How it works page, with four steps for customers and four for chefs",
       caption:
-        "How Potluck works: customers pay when they order, and the chef is paid after pickup.",
+        "How Potluck worked: customers paid when they ordered, and the chef was paid after pickup.",
       width: 1440,
       height: 900,
       frame: "browser",
@@ -411,7 +411,7 @@ export const projects: Project[] = [
         src: "/work/potluck-kitchen.jpg",
         alt: "A kitchen page on Potluck with Follow and Message buttons and a menu",
         caption:
-          "A kitchen page. Message opens a thread with the seller before any order exists.",
+          "A kitchen page. Message opened a thread with the seller before any order existed.",
         width: 1440,
         height: 900,
         frame: "browser",
@@ -431,7 +431,7 @@ export const projects: Project[] = [
         src: "/work/potluck-item-phone.jpg",
         alt: "A product page on a phone: a chocolate chip cookie at five dollars, with pickup or delivery and an Add to cart button",
         caption:
-          "A product page. The price shown is set on the server, never taken from the client.",
+          "A product page. The price shown was set on the server, never taken from the client.",
         width: 780,
         height: 1688,
         frame: "phone",
@@ -440,7 +440,7 @@ export const projects: Project[] = [
         src: "/work/potluck-live.jpg",
         alt: "The Live shows page on Potluck, listing upcoming shows",
         caption:
-          "The public Live shows page, where viewers save a spot for an upcoming show.",
+          "The public Live shows page, where viewers saved a spot for an upcoming show.",
         width: 1440,
         height: 900,
         frame: "browser",
@@ -449,7 +449,7 @@ export const projects: Project[] = [
       {
         src: "/work/potluck-kitchen-phone.jpg",
         alt: "The same kitchen page on a phone",
-        caption: "The same page on a phone, where most buyers are.",
+        caption: "The same page on a phone, where most buyers were.",
         width: 780,
         height: 1688,
         frame: "phone",
@@ -460,7 +460,7 @@ export const projects: Project[] = [
     year: "2026",
     summary:
       "Founding engineer: the Stripe Connect payments stack, the live-shopping product, realtime messaging and the release pipeline of a US live-shopping marketplace.",
-    why: "Potluck is a US marketplace where home bakers sell on camera. I was its founding engineer from June to October 2026 and owned the parts with the least room for error: payments, production infrastructure and the realtime systems.",
+    why: "Potluck was a US marketplace where home bakers sold on camera. I was its founding engineer from June to October 2026 and owned the parts with the least room for error: payments, production infrastructure and the realtime systems.",
     built: [],
     parts: [
       {
@@ -478,7 +478,7 @@ export const projects: Project[] = [
       },
       {
         title: "Potluck LIVE",
-        why: "Potluck's live-shopping product, where home bakers sell on camera. I built it end to end.",
+        why: "Potluck's live-shopping product, where home bakers sold on camera. I built it end to end.",
         built: [
           "A public sign-up page per show, with one-field, phone-only signup.",
           "A token ledger kept entirely on the server (earn, spend, referrals) whose balances can never go negative.",
@@ -579,14 +579,9 @@ export const projects: Project[] = [
       "Sentry",
     ],
     links: [
-      { label: "Potluck", href: "https://www.bigpotluck.com" },
       {
         label: "Payout Ledger, the public rebuild",
         href: "https://payout-ledger-gamma.vercel.app",
-      },
-      {
-        label: "Live shows on Potluck",
-        href: "https://www.bigpotluck.com/live",
       },
     ],
     visual: { kind: "diagram", diagram: PAYMENTS_DIAGRAM },
@@ -1087,7 +1082,7 @@ export const ledger = {
       name: "Potluck",
       detail: "Stripe Connect payments stack and production infrastructure",
       value: "owned Jun – Oct 2026",
-      href: "https://www.bigpotluck.com",
+      href: "/work/potluck",
     },
   ] as { name: string; detail: string; value: string; href?: string }[],
   total: { label: profile.availability, value: "Bizerte · UTC+1" },
@@ -1108,7 +1103,6 @@ export const experience = [
   {
     role: "Founding Engineer",
     company: "Potluck",
-    href: "https://www.bigpotluck.com",
     detail: "US live-shopping marketplace · fully remote",
     period: "Jun 2026 – Oct 2026",
     door: { motif: "tree", paint: "yellow" } satisfies Door,

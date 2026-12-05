@@ -271,6 +271,8 @@ test("an episode page opens with its file name, title and a way back", async ({
     page.getByRole("heading", { level: 1, name: "Potluck" }),
   ).toBeVisible();
   await expect(page.getByText("eps1.2_potluck.ts")).toBeVisible();
+  // Nothing links out to the old Potluck site.
+  await expect(page.locator('a[href*="bigpotluck.com"]')).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: "All episodes" }),
   ).toHaveAttribute("href", "/");
