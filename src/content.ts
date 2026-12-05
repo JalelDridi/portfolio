@@ -525,7 +525,7 @@ export const projects: Project[] = [
       },
       {
         title: "Infrastructure and release pipeline",
-        why: "A three-person team needs to ship to production many times a week without anyone babysitting a deploy.",
+        why: "The team needed to ship to production many times a week without anyone babysitting a deploy.",
         built: [
           "Postgres with backups, object storage with scoped permissions, and TLS.",
           "Push-to-main auto-deploy that confirms the new version is serving before it runs migrations.",
@@ -1095,7 +1095,7 @@ export const experience = [
     period: "Jun 2026 – Oct 2026",
     door: { motif: "tree", paint: "yellow" } satisfies Door,
     summary:
-      "Owned the Stripe Connect payments stack and production infrastructure. Built the live-shopping product and realtime messaging. Led releases for a three-person team.",
+      "Owned the Stripe Connect payments stack and production infrastructure. Built the live-shopping product and realtime messaging. Led releases and PR review.",
   },
   {
     role: "Software Engineer",
