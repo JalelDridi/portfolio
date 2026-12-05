@@ -241,7 +241,7 @@ test("the changelog lists version 4.0.0, Episodes, first", async ({ page }) => {
   );
 });
 
-test("an episode opens its case study, which links out", async ({ page }) => {
+test("an episode opens its case study", async ({ page }) => {
   await page.goto("/");
   await page
     .getByRole("navigation", { name: "Episodes" })
@@ -255,12 +255,25 @@ test("an episode opens its case study, which links out", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "What I built" }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Open Deal Grader" }),
-  ).toHaveAttribute("href", "https://grade.offa.com");
+  // Deal Grader and Offa.com are offline: nothing links out to them.
+  await expect(page.locator('a[href*="offa.com"]')).toHaveCount(0);
 
   await page.getByRole("link", { name: "All episodes" }).click();
   await expect(page).toHaveURL(/:\d+\/$/);
+});
+
+test("no link points to an offa.com host", async ({ page }) => {
+  for (const path of ["/", "/about", "/work/deal-grader", "/work/spyder"]) {
+    await page.goto(path);
+    const hosts = await page
+      .locator("a[href]")
+      .evaluateAll((links) =>
+        links.map((link) => new URL((link as HTMLAnchorElement).href).hostname),
+      );
+    expect(
+      hosts.filter((host) => host === "offa.com" || host.endsWith(".offa.com")),
+    ).toEqual([]);
+  }
 });
 
 test("an episode page opens with its file name, title and a way back", async ({
@@ -271,6 +284,8 @@ test("an episode page opens with its file name, title and a way back", async ({
     page.getByRole("heading", { level: 1, name: "Potluck" }),
   ).toBeVisible();
   await expect(page.getByText("eps1.2_potluck.ts")).toBeVisible();
+  // Nothing links out to the old Potluck site.
+  await expect(page.locator('a[href*="bigpotluck.com"]')).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: "All episodes" }),
   ).toHaveAttribute("href", "/");
@@ -396,6 +411,9 @@ test("Kora has a case study with its live link", async ({ page }) => {
     "href",
     "https://kora-tn.vercel.app",
   );
+  await expect(
+    page.getByText(/in Derja \(Arabic script and Arabizi\) and French/).first(),
+  ).toBeVisible();
 });
 
 test("Solvedblue is the current job and has a case study", async ({ page }) => {
@@ -403,6 +421,7 @@ test("Solvedblue is the current job and has a case study", async ({ page }) => {
   const first = page.locator("#experience li").first();
   await expect(first).toContainText("Solvedblue");
   await expect(first).toContainText("Oct 2026 – present");
+  await expect(first).toContainText("US business messaging platform");
   await expect(page.locator("#experience li").nth(1)).toContainText(
     "Jun 2026 – Oct 2026",
   );

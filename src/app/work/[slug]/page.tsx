@@ -138,7 +138,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
       ? [
           {
             ...visual,
-            caption: "Where it starts: one address, a price, beds and baths.",
+            caption: "Where it started: one address, a price, beds and baths.",
             frame: "browser" as const,
             url: "grade.offa.com",
           },

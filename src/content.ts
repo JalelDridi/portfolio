@@ -101,7 +101,7 @@ export const profile = {
   /** Bizerte's coordinates, shown in the header and on the portrait. */
   coordinates: "37°16′N 9°52′E",
   intro:
-    "I build the parts of a product where money, reliability and trust meet. I am one of the founding engineers of Solvedblue, a business messaging platform, where I work on the engine that decides what is sent, from which line, and when. Before that I owned the Stripe Connect payments stack and the production infrastructure at Potluck, a US live-shopping marketplace.",
+    "I build the parts of a product where money, reliability and trust meet. I am a founding engineer at Solvedblue, a US business messaging platform, where I built the web app and the sending engine and run the releases. Before that I owned the Stripe Connect payments stack and the production infrastructure at Potluck, a US live-shopping marketplace.",
   heroLine:
     "I build the parts of a product where money, reliability and trust meet. Every door on this street opens on something I built and shipped.",
   facts: [
@@ -317,28 +317,24 @@ export const projects: Project[] = [
     street: {
       no: "N° 01",
       note: "2026 · now",
-      line: "iMessage for business: the engine that decides what is sent, from which line, and when.",
+      line: "The web app, the sending engine and the releases of a US business messaging platform.",
     },
     summary:
-      "A business messaging platform that sends real iMessages, with workflows, one inbox for every reply and an API.",
-    why: "Solvedblue lets a business send real iMessages from real numbers: one conversation at a time, to a whole list, or as a multi-step workflow, with every reply in one inbox and SMS as a fallback. I am one of its founding engineers and work on the engine underneath: what is sent, from which line, and when.",
+      "A US business messaging platform: I built its web app and its sending engine, and ship its production releases.",
+    why: "Solvedblue is a US business messaging platform. I am a founding engineer there: I built the web app and led its redesign, built the sending engine, and ship the production releases.",
     built: [
-      "A dispatcher that checks every message before it goes out: opt-outs, quiet hours in the customer's time zone and a daily limit for each sending line.",
-      "One queue per sending line, paced so that a line never sends in bursts, with each contact kept on the line that first reached them.",
-      "Fleet health: every line reports in each minute; a line that goes quiet is marked offline, its messages wait for it, and new contacts move to another line.",
-      "A line that pauses itself when opt-outs spike, with an alert to us and a webhook to the customer.",
-      "Replies, delivery and read receipts, pictures and voice messages brought back into one inbox, retried until the server has them.",
-      "A public API and webhooks with retries, and a one-command setup for a new line that uses a single-use token.",
-      "Calling from the conversation, in testing: calls in the browser, ringing for the whole team, voicemail with a transcript and a call card in the thread.",
+      "The web app, in React and TypeScript, and its redesign: accessibility failures cut from 530 to 2, Lighthouse accessibility 100 on the six main screens, and the first JavaScript file cut from 1.4 MB to 77 kB.",
+      "The sending engine: one queue per line, paced at one message every 15 seconds, with warm-up limits for new lines and opt-out and quiet-hours rules.",
+      "Production releases from v0.2.0 to v0.4.0, with blue-green deploys and automatic rollback. I approve every merge and deploy.",
     ],
     stack: [
       "TypeScript",
+      "React",
       "Node.js",
       "PostgreSQL",
       "Redis",
       "BullMQ",
       "WebSockets",
-      "Twilio",
       "AWS",
     ],
     links: [{ label: "Solvedblue", href: "https://solvedblue.com" }],
@@ -355,26 +351,18 @@ export const projects: Project[] = [
       kind: "diagram",
       diagram: {
         columns: [
-          [{ id: "apps", label: "Web app and API", icon: "user" }],
-          [{ id: "dispatch", label: "Dispatcher", icon: "shield" }],
+          [{ id: "message", label: "Message", icon: "message" }],
+          [{ id: "rules", label: "Opt-out, quiet hours", icon: "shield" }],
           [{ id: "queues", label: "One queue per line", icon: "layers" }],
           [{ id: "lines", label: "Sending lines", icon: "send" }],
-          [
-            { id: "inbox", label: "Inbox", icon: "message" },
-            { id: "hooks", label: "Customer webhooks", icon: "webhook" },
-            { id: "health", label: "Fleet health", icon: "activity" },
-          ],
         ],
         edges: [
-          ["apps", "dispatch"],
-          ["dispatch", "queues"],
+          ["message", "rules"],
+          ["rules", "queues"],
           ["queues", "lines"],
-          ["lines", "inbox"],
-          ["lines", "hooks"],
-          ["lines", "health"],
         ],
         caption:
-          "Every send passes the dispatcher's checks and waits its turn in its line's queue. Replies and receipts come back to one inbox and to the customer's webhooks.",
+          "Every message passes the opt-out and quiet-hours rules, then waits its turn in its line's queue: one message every 15 seconds, within a new line's warm-up limit.",
       },
     },
   },
@@ -390,7 +378,7 @@ export const projects: Project[] = [
       src: "/work/potluck-how-it-works.jpg",
       alt: "Potluck's How it works page, with four steps for customers and four for chefs",
       caption:
-        "How Potluck works: customers pay when they order, and the chef is paid after pickup.",
+        "How Potluck worked: customers paid when they ordered, and the chef was paid after pickup.",
       width: 1440,
       height: 900,
       frame: "browser",
@@ -411,7 +399,7 @@ export const projects: Project[] = [
         src: "/work/potluck-kitchen.jpg",
         alt: "A kitchen page on Potluck with Follow and Message buttons and a menu",
         caption:
-          "A kitchen page. Message opens a thread with the seller before any order exists.",
+          "A kitchen page. Message opened a thread with the seller before any order existed.",
         width: 1440,
         height: 900,
         frame: "browser",
@@ -431,7 +419,7 @@ export const projects: Project[] = [
         src: "/work/potluck-item-phone.jpg",
         alt: "A product page on a phone: a chocolate chip cookie at five dollars, with pickup or delivery and an Add to cart button",
         caption:
-          "A product page. The price shown is set on the server, never taken from the client.",
+          "A product page. The price shown was set on the server, never taken from the client.",
         width: 780,
         height: 1688,
         frame: "phone",
@@ -440,7 +428,7 @@ export const projects: Project[] = [
         src: "/work/potluck-live.jpg",
         alt: "The Live shows page on Potluck, listing upcoming shows",
         caption:
-          "The public Live shows page, where viewers save a spot for an upcoming show.",
+          "The public Live shows page, where viewers saved a spot for an upcoming show.",
         width: 1440,
         height: 900,
         frame: "browser",
@@ -449,7 +437,7 @@ export const projects: Project[] = [
       {
         src: "/work/potluck-kitchen-phone.jpg",
         alt: "The same kitchen page on a phone",
-        caption: "The same page on a phone, where most buyers are.",
+        caption: "The same page on a phone, where most buyers were.",
         width: 780,
         height: 1688,
         frame: "phone",
@@ -460,7 +448,7 @@ export const projects: Project[] = [
     year: "2026",
     summary:
       "Founding engineer: the Stripe Connect payments stack, the live-shopping product, realtime messaging and the release pipeline of a US live-shopping marketplace.",
-    why: "Potluck is a US marketplace where home bakers sell on camera. I was its founding engineer from June to October 2026 and owned the parts with the least room for error: payments, production infrastructure and the realtime systems.",
+    why: "Potluck was a US marketplace where home bakers sold on camera. I was its founding engineer from June to October 2026 and owned the parts with the least room for error: payments, production infrastructure and the realtime systems.",
     built: [],
     parts: [
       {
@@ -478,7 +466,7 @@ export const projects: Project[] = [
       },
       {
         title: "Potluck LIVE",
-        why: "Potluck's live-shopping product, where home bakers sell on camera. I built it end to end.",
+        why: "Potluck's live-shopping product, where home bakers sold on camera. I built it end to end.",
         built: [
           "A public sign-up page per show, with one-field, phone-only signup.",
           "A token ledger kept entirely on the server (earn, spend, referrals) whose balances can never go negative.",
@@ -537,7 +525,7 @@ export const projects: Project[] = [
       },
       {
         title: "Infrastructure and release pipeline",
-        why: "A three-person team needs to ship to production many times a week without anyone babysitting a deploy.",
+        why: "The team needed to ship to production many times a week without anyone babysitting a deploy.",
         built: [
           "Postgres with backups, object storage with scoped permissions, and TLS.",
           "Push-to-main auto-deploy that confirms the new version is serving before it runs migrations.",
@@ -579,14 +567,9 @@ export const projects: Project[] = [
       "Sentry",
     ],
     links: [
-      { label: "Potluck", href: "https://www.bigpotluck.com" },
       {
         label: "Payout Ledger, the public rebuild",
         href: "https://payout-ledger-gamma.vercel.app",
-      },
-      {
-        label: "Live shows on Potluck",
-        href: "https://www.bigpotluck.com/live",
       },
     ],
     visual: { kind: "diagram", diagram: PAYMENTS_DIAGRAM },
@@ -656,7 +639,7 @@ export const projects: Project[] = [
       src: "/work/deal-grader-report.jpg",
       alt: "A Deal Grader report: a score of 77 out of 100 labelled Strong Exit, a score breakdown, price against the market, and nearby off-market deals",
       caption:
-        "A public report page. The score updates live as the price and down payment sliders move.",
+        "A public report page. The score updated live as the price and down payment sliders moved.",
       width: 1440,
       height: 900,
       frame: "browser",
@@ -698,19 +681,16 @@ export const projects: Project[] = [
     company: "Offa.com",
     year: "2026",
     summary:
-      "A public tool that scores any US real-estate deal in about 30 seconds.",
-    why: "A free public tool that scores a US real-estate deal in about 30 seconds, built to bring investors to Offa's marketplace.",
+      "A public tool, built and launched at Offa.com, that scored any US real-estate deal in about 30 seconds.",
+    why: "A free public tool that scored a US real-estate deal in about 30 seconds, built to bring investors to Offa's marketplace.",
     built: [
-      "Interactive underwriting inputs with a score that updates as you type.",
+      "Interactive underwriting inputs with a score that updated as you typed.",
       "Address autocomplete and a map of nearby off-market listings, connected to live marketplace data.",
-      "Shareable report pages that search engines can index.",
-      "Hardened for a public launch: it degrades gracefully when a data source is down, blocks abuse and validates US addresses.",
+      "Shareable report pages that search engines could index.",
+      "Hardened for a public launch: it degraded gracefully when a data source was down, blocked abuse and validated US addresses.",
     ],
     stack: ["React", "TypeScript", "Node.js", "Google Places API", "AWS"],
-    links: [
-      { label: "Open Deal Grader", href: "https://grade.offa.com" },
-      { label: "Offa.com", href: "https://offa.com" },
-    ],
+    links: [],
     visual: {
       kind: "image",
       src: "/work/deal-grader.png",
@@ -725,7 +705,7 @@ export const projects: Project[] = [
     street: {
       no: "N° 05",
       note: "Side project",
-      line: "Daily football games for Tunisia, in Arabic, French and English.",
+      line: "Daily football games for Tunisia, in Derja and French.",
     },
     cover: {
       src: "/work/kora-chkoun.png",
@@ -740,10 +720,10 @@ export const projects: Project[] = [
     company: "Open source · side project",
     year: "2026",
     summary:
-      "A daily guess-the-footballer game for Tunisia, in Arabic, French and English, with its own data pipeline.",
+      "A daily guess-the-footballer game for Tunisia, in Derja (Arabic script and Arabizi) and French, with its own data pipeline.",
     why: "Daily sports puzzles exist for the big leagues and not for Tunisian football. Kora is a hub of small daily games about the national team and Ligue 1, built to have real Tunisian players, not just code.",
     built: [
-      "Chkoun?, a daily guess-the-footballer puzzle in Arabic, French and English, with a result card, a share grid and streaks.",
+      "Chkoun?, a daily guess-the-footballer puzzle in Derja and French, with a result card, a share grid and streaks.",
       "A data pipeline from Wikidata, English and French Wikipedia and Wikimedia Commons, with provenance and a confidence level for every field, synced into Postgres on deploy.",
       "A nightly workflow that proposes a data pull request, an admin calendar, and Sources and privacy pages.",
       "More than a thousand automated tests across unit, database and browser suites, with a Lighthouse budget in CI.",
@@ -779,7 +759,7 @@ export const projects: Project[] = [
     outcome:
       "14,000+ messages a week at 99.99% delivery reliability, with 35% less CRM dependency and 20% lower delivery cost.",
     stack: ["NestJS", "Prisma", "PostgreSQL", "React"],
-    links: [{ label: "Offa.com", href: "https://offa.com" }],
+    links: [],
     visual: {
       kind: "diagram",
       diagram: {
@@ -1015,7 +995,7 @@ export const earlierEpisodes = [
 export const skills = [
   {
     group: "Languages",
-    items: ["TypeScript", "JavaScript", "PHP", "Python", "Java"],
+    items: ["TypeScript", "JavaScript", "PHP", "Python", "Java (academic)"],
   },
   {
     group: "Backend",
@@ -1073,7 +1053,7 @@ export const ledger = {
     },
     {
       name: "Kora",
-      detail: "Daily football puzzle in Arabic, French and English",
+      detail: "Daily football puzzle in Derja and French",
       value: "live every day since 6 Oct 2026",
       href: "https://kora-tn.vercel.app",
     },
@@ -1087,7 +1067,7 @@ export const ledger = {
       name: "Potluck",
       detail: "Stripe Connect payments stack and production infrastructure",
       value: "owned Jun – Oct 2026",
-      href: "https://www.bigpotluck.com",
+      href: "/work/potluck",
     },
   ] as { name: string; detail: string; value: string; href?: string }[],
   total: { label: profile.availability, value: "Bizerte · UTC+1" },
@@ -1099,26 +1079,24 @@ export const experience = [
     role: "Founding Engineer",
     company: "Solvedblue",
     href: "https://solvedblue.com",
-    detail: "Business messaging platform · fully remote",
+    detail: "US business messaging platform · fully remote",
     period: "Oct 2026 – present",
     door: { motif: "star", paint: "blue" } satisfies Door,
     summary:
-      "Work on the engine that decides what is sent, from which line, and when: dispatch, per-line queues, fleet health, replies and calling.",
+      "Built the web app and led its redesign. Built the sending engine: per-line queues, warm-up limits, opt-out and quiet-hours rules. Ship production releases with blue-green deploys and automatic rollback.",
   },
   {
     role: "Founding Engineer",
     company: "Potluck",
-    href: "https://www.bigpotluck.com",
     detail: "US live-shopping marketplace · fully remote",
     period: "Jun 2026 – Oct 2026",
     door: { motif: "tree", paint: "yellow" } satisfies Door,
     summary:
-      "Owned the Stripe Connect payments stack and production infrastructure. Built the live-shopping product and realtime messaging. Led releases for a three-person team.",
+      "Owned the Stripe Connect payments stack and production infrastructure. Built the live-shopping product and realtime messaging. Led releases and PR review.",
   },
   {
     role: "Software Engineer",
     company: "Offa.com",
-    href: "https://offa.com",
     detail: "US real-estate marketplace · fully remote",
     period: "Jan 2026 – Jun 2026",
     door: { motif: "rows", paint: "night" } satisfies Door,
@@ -1159,7 +1137,7 @@ export const about = {
   },
   paragraphs: [
     "I started on the infrastructure side. After two years of preparatory classes at IPEI El Manar I studied IT architecture and cloud computing at ESPRIT in Tunis, and my first paid work was at Pearls Consulting: deploying Laravel applications, automating releases, then building a field-inspection platform and the Kubernetes pipeline that shipped it.",
-    "In January 2026 I joined the team behind Offa.com, a US real-estate marketplace, and moved from running software to building products: first Deal Grader, then Spyder. In June I followed the same founding team to Potluck as its founding engineer, and took on the part with the least room for error: the payments. Since October 2026 I have been one of the founding engineers of Solvedblue, a business messaging platform.",
+    "In January 2026 I joined the team behind Offa.com, a US real-estate marketplace, and moved from running software to building products: first Deal Grader, then Spyder. In June I followed the same founding team to Potluck as its founding engineer, and took on the part with the least room for error: the payments. Since October 2026 I have been a founding engineer at Solvedblue, a US business messaging platform.",
     "The infrastructure habit stayed. I ask what happens when a webhook is late, a deploy stops halfway or two requests race for one balance, and I would rather have the database refuse a wrong state than trust every caller to avoid it. Payout Ledger is that habit, written down in public.",
   ],
   facts: [
