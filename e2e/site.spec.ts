@@ -709,7 +709,7 @@ test("an article opens from Payout Ledger and links to its sources", async ({
 test("the changelog lists the current version first and is linked from the footer", async ({
   page,
 }) => {
-  // The home page has no footer; any other page does.
+  // The home page's footer holds the contact links; any other page's, the changelog.
   await page.goto("/work/kora");
   await page
     .getByRole("contentinfo")
@@ -720,4 +720,19 @@ test("the changelog lists the current version first and is linked from the foote
     page.getByRole("heading", { level: 1, name: "Changelog" }),
   ).toBeVisible();
   await expect(page.locator("main ol li").first()).toContainText("4.0.0");
+});
+
+test("the home page footer links to GitHub, LinkedIn and email", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  for (const [name, href] of [
+    ["github", "https://github.com/JalelDridi"],
+    ["linkedin", "https://www.linkedin.com/in/mohamed-jalel-dridi"],
+    ["email", "mailto:med.jalel.dridi@gmail.com"],
+  ])
+    await expect(
+      footer.getByRole("link", { name, exact: true }),
+    ).toHaveAttribute("href", href);
 });

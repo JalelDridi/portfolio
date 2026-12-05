@@ -130,6 +130,12 @@ export const shell = {
     changelog: "changelog",
     source: "source",
     lastDeploy: "last deploy",
+    /** The home page's footer: the ways to reach me, as on /about. */
+    contact: [
+      { label: "github", href: profile.links.github },
+      { label: "linkedin", href: profile.links.linkedin },
+      { label: "email", href: `mailto:${profile.links.email}` },
+    ],
   },
 };
 
