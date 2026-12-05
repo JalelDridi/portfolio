@@ -398,6 +398,9 @@ test("Kora has a case study with its live link", async ({ page }) => {
     "href",
     "https://kora-tn.vercel.app",
   );
+  await expect(
+    page.getByText(/in Derja \(Arabic script and Arabizi\) and French/).first(),
+  ).toBeVisible();
 });
 
 test("Solvedblue is the current job and has a case study", async ({ page }) => {

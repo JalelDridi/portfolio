@@ -720,7 +720,7 @@ export const projects: Project[] = [
     street: {
       no: "N° 05",
       note: "Side project",
-      line: "Daily football games for Tunisia, in Arabic, French and English.",
+      line: "Daily football games for Tunisia, in Derja and French.",
     },
     cover: {
       src: "/work/kora-chkoun.png",
@@ -735,10 +735,10 @@ export const projects: Project[] = [
     company: "Open source · side project",
     year: "2026",
     summary:
-      "A daily guess-the-footballer game for Tunisia, in Arabic, French and English, with its own data pipeline.",
+      "A daily guess-the-footballer game for Tunisia, in Derja (Arabic script and Arabizi) and French, with its own data pipeline.",
     why: "Daily sports puzzles exist for the big leagues and not for Tunisian football. Kora is a hub of small daily games about the national team and Ligue 1, built to have real Tunisian players, not just code.",
     built: [
-      "Chkoun?, a daily guess-the-footballer puzzle in Arabic, French and English, with a result card, a share grid and streaks.",
+      "Chkoun?, a daily guess-the-footballer puzzle in Derja and French, with a result card, a share grid and streaks.",
       "A data pipeline from Wikidata, English and French Wikipedia and Wikimedia Commons, with provenance and a confidence level for every field, synced into Postgres on deploy.",
       "A nightly workflow that proposes a data pull request, an admin calendar, and Sources and privacy pages.",
       "More than a thousand automated tests across unit, database and browser suites, with a Lighthouse budget in CI.",
@@ -1068,7 +1068,7 @@ export const ledger = {
     },
     {
       name: "Kora",
-      detail: "Daily football puzzle in Arabic, French and English",
+      detail: "Daily football puzzle in Derja and French",
       value: "live every day since 6 Oct 2026",
       href: "https://kora-tn.vercel.app",
     },
