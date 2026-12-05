@@ -101,7 +101,7 @@ export const profile = {
   /** Bizerte's coordinates, shown in the header and on the portrait. */
   coordinates: "37°16′N 9°52′E",
   intro:
-    "I build the parts of a product where money, reliability and trust meet. I am one of the founding engineers of Solvedblue, a business messaging platform, where I work on the engine that decides what is sent, from which line, and when. Before that I owned the Stripe Connect payments stack and the production infrastructure at Potluck, a US live-shopping marketplace.",
+    "I build the parts of a product where money, reliability and trust meet. I am a founding engineer at Solvedblue, a US business messaging platform, where I built the web app and the sending engine and run the releases. Before that I owned the Stripe Connect payments stack and the production infrastructure at Potluck, a US live-shopping marketplace.",
   heroLine:
     "I build the parts of a product where money, reliability and trust meet. Every door on this street opens on something I built and shipped.",
   facts: [
@@ -317,28 +317,24 @@ export const projects: Project[] = [
     street: {
       no: "N° 01",
       note: "2026 · now",
-      line: "iMessage for business: the engine that decides what is sent, from which line, and when.",
+      line: "The web app, the sending engine and the releases of a US business messaging platform.",
     },
     summary:
-      "A business messaging platform that sends real iMessages, with workflows, one inbox for every reply and an API.",
-    why: "Solvedblue lets a business send real iMessages from real numbers: one conversation at a time, to a whole list, or as a multi-step workflow, with every reply in one inbox and SMS as a fallback. I am one of its founding engineers and work on the engine underneath: what is sent, from which line, and when.",
+      "A US business messaging platform: I built its web app and its sending engine, and ship its production releases.",
+    why: "Solvedblue is a US business messaging platform. I am a founding engineer there: I built the web app and led its redesign, built the sending engine, and ship the production releases.",
     built: [
-      "A dispatcher that checks every message before it goes out: opt-outs, quiet hours in the customer's time zone and a daily limit for each sending line.",
-      "One queue per sending line, paced so that a line never sends in bursts, with each contact kept on the line that first reached them.",
-      "Fleet health: every line reports in each minute; a line that goes quiet is marked offline, its messages wait for it, and new contacts move to another line.",
-      "A line that pauses itself when opt-outs spike, with an alert to us and a webhook to the customer.",
-      "Replies, delivery and read receipts, pictures and voice messages brought back into one inbox, retried until the server has them.",
-      "A public API and webhooks with retries, and a one-command setup for a new line that uses a single-use token.",
-      "Calling from the conversation, in testing: calls in the browser, ringing for the whole team, voicemail with a transcript and a call card in the thread.",
+      "The web app, in React and TypeScript, and its redesign: accessibility failures cut from 530 to 2, Lighthouse accessibility 100 on the six main screens, and the first JavaScript file cut from 1.4 MB to 77 kB.",
+      "The sending engine: one queue per line, paced at one message every 15 seconds, with warm-up limits for new lines and opt-out and quiet-hours rules.",
+      "Production releases from v0.2.0 to v0.4.0, with blue-green deploys and automatic rollback. I approve every merge and deploy.",
     ],
     stack: [
       "TypeScript",
+      "React",
       "Node.js",
       "PostgreSQL",
       "Redis",
       "BullMQ",
       "WebSockets",
-      "Twilio",
       "AWS",
     ],
     links: [{ label: "Solvedblue", href: "https://solvedblue.com" }],
@@ -355,26 +351,18 @@ export const projects: Project[] = [
       kind: "diagram",
       diagram: {
         columns: [
-          [{ id: "apps", label: "Web app and API", icon: "user" }],
-          [{ id: "dispatch", label: "Dispatcher", icon: "shield" }],
+          [{ id: "message", label: "Message", icon: "message" }],
+          [{ id: "rules", label: "Opt-out, quiet hours", icon: "shield" }],
           [{ id: "queues", label: "One queue per line", icon: "layers" }],
           [{ id: "lines", label: "Sending lines", icon: "send" }],
-          [
-            { id: "inbox", label: "Inbox", icon: "message" },
-            { id: "hooks", label: "Customer webhooks", icon: "webhook" },
-            { id: "health", label: "Fleet health", icon: "activity" },
-          ],
         ],
         edges: [
-          ["apps", "dispatch"],
-          ["dispatch", "queues"],
+          ["message", "rules"],
+          ["rules", "queues"],
           ["queues", "lines"],
-          ["lines", "inbox"],
-          ["lines", "hooks"],
-          ["lines", "health"],
         ],
         caption:
-          "Every send passes the dispatcher's checks and waits its turn in its line's queue. Replies and receipts come back to one inbox and to the customer's webhooks.",
+          "Every message passes the opt-out and quiet-hours rules, then waits its turn in its line's queue: one message every 15 seconds, within a new line's warm-up limit.",
       },
     },
   },
@@ -1094,11 +1082,11 @@ export const experience = [
     role: "Founding Engineer",
     company: "Solvedblue",
     href: "https://solvedblue.com",
-    detail: "Business messaging platform · fully remote",
+    detail: "US business messaging platform · fully remote",
     period: "Oct 2026 – present",
     door: { motif: "star", paint: "blue" } satisfies Door,
     summary:
-      "Work on the engine that decides what is sent, from which line, and when: dispatch, per-line queues, fleet health, replies and calling.",
+      "Built the web app and led its redesign. Built the sending engine: per-line queues, warm-up limits, opt-out and quiet-hours rules. Ship production releases with blue-green deploys and automatic rollback.",
   },
   {
     role: "Founding Engineer",
@@ -1153,7 +1141,7 @@ export const about = {
   },
   paragraphs: [
     "I started on the infrastructure side. After two years of preparatory classes at IPEI El Manar I studied IT architecture and cloud computing at ESPRIT in Tunis, and my first paid work was at Pearls Consulting: deploying Laravel applications, automating releases, then building a field-inspection platform and the Kubernetes pipeline that shipped it.",
-    "In January 2026 I joined the team behind Offa.com, a US real-estate marketplace, and moved from running software to building products: first Deal Grader, then Spyder. In June I followed the same founding team to Potluck as its founding engineer, and took on the part with the least room for error: the payments. Since October 2026 I have been one of the founding engineers of Solvedblue, a business messaging platform.",
+    "In January 2026 I joined the team behind Offa.com, a US real-estate marketplace, and moved from running software to building products: first Deal Grader, then Spyder. In June I followed the same founding team to Potluck as its founding engineer, and took on the part with the least room for error: the payments. Since October 2026 I have been a founding engineer at Solvedblue, a US business messaging platform.",
     "The infrastructure habit stayed. I ask what happens when a webhook is late, a deploy stops halfway or two requests race for one balance, and I would rather have the database refuse a wrong state than trust every caller to avoid it. Payout Ledger is that habit, written down in public.",
   ],
   facts: [
