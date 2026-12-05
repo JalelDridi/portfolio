@@ -1010,7 +1010,7 @@ export const earlierEpisodes = [
 export const skills = [
   {
     group: "Languages",
-    items: ["TypeScript", "JavaScript", "PHP", "Python", "Java"],
+    items: ["TypeScript", "JavaScript", "PHP", "Python", "Java (academic)"],
   },
   {
     group: "Backend",
