@@ -1094,7 +1094,7 @@ export const experience = [
     company: "Solvedblue",
     href: "https://solvedblue.com",
     detail: "Business messaging platform · fully remote",
-    period: "Nov 2026 – present",
+    period: "Oct 2026 – present",
     door: { motif: "star", paint: "blue" } satisfies Door,
     summary:
       "Work on the engine that decides what is sent, from which line, and when: dispatch, per-line queues, fleet health, replies and calling.",
@@ -1153,7 +1153,7 @@ export const about = {
   },
   paragraphs: [
     "I started on the infrastructure side. After two years of preparatory classes at IPEI El Manar I studied IT architecture and cloud computing at ESPRIT in Tunis, and my first paid work was at Pearls Consulting: deploying Laravel applications, automating releases, then building a field-inspection platform and the Kubernetes pipeline that shipped it.",
-    "In January 2026 I joined the team behind Offa.com, a US real-estate marketplace, and moved from running software to building products: first Deal Grader, then Spyder. In June I followed the same founding team to Potluck as its founding engineer, and took on the part with the least room for error: the payments. Since November 2026 I have been one of the founding engineers of Solvedblue, a business messaging platform.",
+    "In January 2026 I joined the team behind Offa.com, a US real-estate marketplace, and moved from running software to building products: first Deal Grader, then Spyder. In June I followed the same founding team to Potluck as its founding engineer, and took on the part with the least room for error: the payments. Since October 2026 I have been one of the founding engineers of Solvedblue, a business messaging platform.",
     "The infrastructure habit stayed. I ask what happens when a webhook is late, a deploy stops halfway or two requests race for one balance, and I would rather have the database refuse a wrong state than trust every caller to avoid it. Payout Ledger is that habit, written down in public.",
   ],
   facts: [

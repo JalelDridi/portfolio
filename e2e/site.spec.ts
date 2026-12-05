@@ -402,7 +402,7 @@ test("Solvedblue is the current job and has a case study", async ({ page }) => {
   await page.goto("/about");
   const first = page.locator("#experience li").first();
   await expect(first).toContainText("Solvedblue");
-  await expect(first).toContainText("Nov 2026 – present");
+  await expect(first).toContainText("Oct 2026 – present");
   await expect(page.locator("#experience li").nth(1)).toContainText(
     "Jun 2026 – Oct 2026",
   );
