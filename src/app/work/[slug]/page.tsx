@@ -151,6 +151,9 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
     ...(project.gallery ?? []),
     // Wide pictures first, then the phones, so each row is one shape.
   ].sort((a, b) => Number(a.frame === "phone") - Number(b.frame === "phone"));
+  // With an odd number of wide pictures the last takes the whole row.
+  const wide = stills.filter((shot) => shot.frame !== "phone");
+  const lastWide = wide.at(-1);
   // A case study in parts draws each part's diagram beside it instead.
   const showDiagramBelow =
     visual.kind === "diagram" && lead !== "visual" && !project.parts;
@@ -254,7 +257,11 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
             <Section id="screens" label="On screen" wide>
               <div className="grid items-start gap-8 min-[900px]:grid-cols-2">
                 {stills.map((shot) => (
-                  <ShotFigure key={shot.src} shot={shot} />
+                  <ShotFigure
+                    key={shot.src}
+                    shot={shot}
+                    full={shot === lastWide && wide.length % 2 === 1}
+                  />
                 ))}
               </div>
             </Section>
