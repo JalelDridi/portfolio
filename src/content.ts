@@ -436,16 +436,6 @@ export const projects: Project[] = [
         frame: "phone",
       },
       {
-        src: "/work/potluck-live.jpg",
-        alt: "The Live shows page on Potluck, listing upcoming shows",
-        caption:
-          "The public Live shows page, where viewers saved a spot for an upcoming show.",
-        width: 1440,
-        height: 900,
-        frame: "browser",
-        url: "bigpotluck.com/live",
-      },
-      {
         src: "/work/potluck-kitchen-phone.jpg",
         alt: "The same kitchen page on a phone",
         caption: "The same page on a phone, where most buyers were.",

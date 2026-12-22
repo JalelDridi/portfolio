@@ -38,11 +38,14 @@ const CAPTION =
 export function ShotFigure({
   shot,
   priority = false,
+  full = false,
   transitionName,
   className,
 }: {
   shot: Shot;
   priority?: boolean;
+  /** Takes the whole row of a two-column grid. */
+  full?: boolean;
   /** Shared with the home page's still, so the still grows into this picture. */
   transitionName?: string;
   className?: string;
@@ -55,13 +58,23 @@ export function ShotFigure({
       height={shot.height}
       priority={priority}
       sizes={
-        shot.frame === "phone" ? "272px" : "(min-width: 1024px) 960px, 100vw"
+        shot.frame === "phone"
+          ? "272px"
+          : full
+            ? "(min-width: 1440px) 1328px, 100vw"
+            : "(min-width: 1024px) 960px, 100vw"
       }
       className="block w-full"
     />
   );
   return (
-    <figure className={cn("flex flex-col gap-3", className)}>
+    <figure
+      className={cn(
+        "flex flex-col gap-3",
+        full && "min-[900px]:col-span-2",
+        className,
+      )}
+    >
       <Frame frame={shot.frame} url={shot.url}>
         {transitionName ? (
           <ViewTransition name={transitionName} share="morph" default="none">
