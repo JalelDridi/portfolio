@@ -17,11 +17,10 @@ import { cn } from "@/lib/utils";
 const MAX_ENTRIES = 12;
 
 /** Column heads of the ledger book. */
-const LABEL =
-  "font-mono text-[0.75rem] font-normal tracking-[0.08em] text-muted-foreground uppercase";
+const LABEL = "text-[0.9rem] font-normal text-muted-foreground";
 
 /** Labels of the totals under the book. */
-const TOTAL = "font-mono text-[0.8rem] tracking-[0.1em] text-brand uppercase";
+const TOTAL = "text-[0.95rem] text-muted-foreground";
 
 type Entry = Step & { id: number; result: string };
 
@@ -42,7 +41,7 @@ function resultOf(step: Step, before: Counters): string {
 const RESULT_TONE = {
   ok: "text-brand",
   skip: "text-muted-foreground",
-  // The title red is too dark for small text; a held step is off-white.
+  // A held step is plain.
   wait: "text-foreground",
 };
 
@@ -111,7 +110,7 @@ export function PipelinePlayground({
               onClick={() => run(scenario.id)}
               disabled={busy}
               className={cn(
-                "inline-flex h-12 items-center border px-5 font-mono text-[0.8rem] tracking-[0.06em] uppercase transition-colors disabled:opacity-50",
+                "inline-flex h-12 items-center rounded-full border-2 px-6 text-[1.05rem] font-semibold transition-colors disabled:opacity-50",
                 index === 0
                   ? "border-brand bg-brand text-background hover:border-foreground hover:bg-foreground"
                   : "border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background",
@@ -125,17 +124,14 @@ export function PipelinePlayground({
         <p
           role="status"
           aria-live="polite"
-          className="min-h-[3.25rem] border-l-2 border-brand pl-3 font-mono text-[0.88rem] leading-snug"
+          className="min-h-[3.25rem] rounded-xl bg-yellow px-4 py-3 text-[1.05rem] leading-snug"
         >
           {message}
         </p>
       </div>
 
-      <div className="min-w-0 border border-border bg-card px-4 pt-3 pb-5 sm:px-6">
-        <table
-          aria-label="Ledger entries"
-          className="w-full font-mono text-[0.85rem]"
-        >
+      <div className="min-w-0 rounded-[28px] bg-card px-4 pt-3 pb-5 sm:px-6">
+        <table aria-label="Ledger entries" className="w-full text-[0.98rem]">
           <thead>
             <tr className="border-b border-foreground/25 text-left">
               <th
@@ -204,7 +200,7 @@ export function PipelinePlayground({
           ].map(([label, value]) => (
             <div key={label} className="min-w-0">
               <dt className={TOTAL}>{label}</dt>
-              <dd className="mt-1 font-display text-[clamp(1.25rem,4vw,1.9rem)] leading-none font-black tracking-[-0.03em] tabular-nums">
+              <dd className="mt-1 font-display text-[clamp(1.25rem,4vw,1.9rem)] leading-none font-bold tracking-[-0.03em] tabular-nums">
                 {value}
               </dd>
             </div>

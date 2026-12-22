@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   EpisodeHead,
   FactLinks,
   StackLine,
 } from "@/components/episodes/episode-head";
 import { NextEpisode } from "@/components/episodes/next-episode";
-import { episodeFile } from "@/components/episodes/order";
 import { ClipFigure, ShotFigure } from "@/components/media";
 import { DiagramPanel } from "@/components/project-visual";
-import { type DiagramSpec, episodes, projects, type Shot, ui } from "@/content";
-import { CONTAINER, LABEL } from "@/lib/styles";
+import { Reveal } from "@/components/reveal";
+import {
+  type DiagramSpec,
+  projectColor,
+  projects,
+  type Shot,
+  ui,
+} from "@/content";
+import { CONTAINER, SECTION_TITLE } from "@/lib/styles";
 
 /*
  * Only the listed projects exist. Any other slug reaches `notFound()` below
@@ -45,16 +51,14 @@ export async function generateMetadata(
 /** Long text: Onest, at a size that reads comfortably. */
 const PROSE = "max-w-[40rem] text-[1.15rem] leading-[1.7] text-pretty";
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 /** An architecture sketch in a thin dark frame, captioned below. */
 function DiagramFigure({ spec }: { spec: DiagramSpec }) {
   return (
     <figure className="flex flex-col gap-3">
-      <div className="border border-border bg-card">
+      <div className="overflow-hidden rounded-2xl bg-card text-foreground">
         <DiagramPanel spec={spec} size="page" />
       </div>
-      <figcaption className="font-mono text-[0.8rem] leading-relaxed text-pretty text-muted-foreground">
+      <figcaption className="text-[0.95rem] leading-relaxed text-pretty text-muted-foreground">
         {spec.caption}
       </figcaption>
     </figure>
@@ -72,9 +76,9 @@ function BuiltList({ items }: { items: string[] }) {
         >
           <span
             aria-hidden="true"
-            className="pt-[0.3rem] font-mono text-[0.8rem] text-brand"
+            className="font-display text-[1.15rem] font-bold text-brand"
           >
-            {pad(index + 1)}
+            {index + 1}
           </span>
           <span className="text-[1.08rem] leading-[1.65] text-pretty">
             {item}
@@ -93,25 +97,28 @@ function partId(title: string) {
     .replace(/^-|-$/g, "")}`;
 }
 
-/** A section of the single column, under a hairline, with a mono label. */
+/** A section: its title on the left, the content on the right. */
 function Section({
   id,
   label,
+  wide = false,
   children,
 }: {
   id: string;
   label: string;
+  /** Uses the whole width under the title, for pictures. */
+  wide?: boolean;
   children: ReactNode;
 }) {
   return (
     <section
       aria-labelledby={id}
-      className="border-t border-border py-12 sm:py-16"
+      className={`grid gap-x-14 gap-y-6 py-10 *:min-w-0 sm:py-14 ${wide ? "" : "lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"}`}
     >
-      <h2 id={id} className={LABEL}>
+      <h2 id={id} className={SECTION_TITLE}>
         {label}
       </h2>
-      <div className="mt-6">{children}</div>
+      <Reveal>{children}</Reveal>
     </section>
   );
 }
@@ -122,10 +129,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
   if (!project) notFound();
 
   const { visual, clip, cover } = project;
-  // A still on the home page grows into this page's lead picture when they
-  // are the same picture.
-  const still = episodes.find((episode) => episode.slug === slug)?.still.src;
-
+  const color = projectColor(slug);
   // The lead picture is the most vivid thing available: a recording, then a
   // screenshot, then the architecture sketch.
   const lead = clip ? "clip" : cover ? "cover" : "visual";
@@ -145,15 +149,16 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         ]
       : []),
     ...(project.gallery ?? []),
-  ];
+    // Wide pictures first, then the phones, so each row is one shape.
+  ].sort((a, b) => Number(a.frame === "phone") - Number(b.frame === "phone"));
   // A case study in parts draws each part's diagram beside it instead.
   const showDiagramBelow =
     visual.kind === "diagram" && lead !== "visual" && !project.parts;
 
   return (
-    <main className="pb-8">
+    <main style={{ "--brand": color } as CSSProperties}>
       <EpisodeHead
-        file={episodeFile(slug)}
+        color={color}
         title={project.title}
         summary={project.summary}
         facts={[
@@ -173,15 +178,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         ]}
       >
         {lead === "clip" && clip && <ClipFigure clip={clip} />}
-        {lead === "cover" && cover && (
-          <ShotFigure
-            shot={cover}
-            priority
-            transitionName={
-              cover.src === still ? `episode-still-${slug}` : undefined
-            }
-          />
-        )}
+        {lead === "cover" && cover && <ShotFigure shot={cover} priority />}
         {lead === "visual" && visual.kind === "diagram" && (
           <DiagramFigure spec={visual.diagram} />
         )}
@@ -198,37 +195,39 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         )}
       </EpisodeHead>
 
-      <div className={`${CONTAINER} mt-16 sm:mt-24`}>
-        <div className="max-w-[64rem]">
+      <div className={`${CONTAINER} mt-10 sm:mt-16`}>
+        <div>
           <Section id="why" label="Why it existed">
             <p className="max-w-[40rem] text-[1.3rem] leading-[1.55] text-pretty sm:text-[1.45rem]">
               {project.why}
             </p>
           </Section>
 
-          {project.parts?.map((part, partIndex) => {
+          {project.parts?.map((part) => {
             const id = partId(part.title);
             return (
               <section
                 key={part.title}
                 aria-labelledby={id}
-                className="border-t border-border py-12 sm:py-16"
+                className="grid gap-x-14 gap-y-7 border-t border-border py-12 *:min-w-0 sm:py-16 lg:grid-cols-2"
               >
-                <p aria-hidden="true" className={LABEL}>
-                  {pad(partIndex + 1)} / {pad(project.parts?.length ?? 0)}
-                </p>
-                <h2
-                  id={id}
-                  className="mt-3 font-display text-[clamp(1.6rem,3.2vw,2.3rem)] leading-[1.05] font-extrabold tracking-[-0.02em] text-balance"
-                >
-                  {part.title}
-                </h2>
-                <div className="mt-7 flex flex-col gap-8">
-                  {part.why && <p className={PROSE}>{part.why}</p>}
-                  <BuiltList items={part.built} />
-                  {part.outcome && <p className={PROSE}>{part.outcome}</p>}
-                  {part.diagram && <DiagramFigure spec={part.diagram} />}
+                <div>
+                  <h2 id={id} className={SECTION_TITLE}>
+                    {part.title}
+                  </h2>
+                  {part.why && <p className={`mt-5 ${PROSE}`}>{part.why}</p>}
+                  {part.diagram && (
+                    <div className="mt-8">
+                      <DiagramFigure spec={part.diagram} />
+                    </div>
+                  )}
                 </div>
+                <Reveal>
+                  <BuiltList items={part.built} />
+                  {part.outcome && (
+                    <p className={`mt-6 ${PROSE}`}>{part.outcome}</p>
+                  )}
+                </Reveal>
               </section>
             );
           })}
@@ -252,8 +251,8 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
           )}
 
           {stills.length > 0 && (
-            <Section id="screens" label="On screen">
-              <div className="flex flex-col gap-14">
+            <Section id="screens" label="On screen" wide>
+              <div className="grid items-start gap-8 min-[900px]:grid-cols-2">
                 {stills.map((shot) => (
                   <ShotFigure key={shot.src} shot={shot} />
                 ))}

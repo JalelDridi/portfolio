@@ -118,8 +118,8 @@ export function Diagram({
                 <div
                   ref={refs[node.id]}
                   className={cn(
-                    // A dark square under a hairline, the icon in red.
-                    "flex items-center justify-center border border-border bg-card text-brand",
+                    // A square in the project's colour.
+                    "flex items-center justify-center rounded-2xl bg-brand text-white",
                     compact ? "size-11" : "size-10 sm:size-16",
                   )}
                 >

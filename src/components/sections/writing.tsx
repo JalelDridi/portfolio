@@ -20,7 +20,7 @@ export function Writing() {
           >
             <time
               dateTime={article.date}
-              className="font-mono text-[0.8rem] text-muted-foreground sm:pt-1.5"
+              className="text-[1rem] text-muted-foreground sm:pt-1.5"
             >
               {formatShortDate(article.date)}
             </time>
@@ -37,7 +37,7 @@ export function Writing() {
                 {article.summary}
               </p>
             </div>
-            <span className="font-mono text-[0.8rem] whitespace-nowrap text-muted-foreground sm:pt-1.5">
+            <span className="text-[1rem] whitespace-nowrap text-muted-foreground sm:pt-1.5">
               {article.minutes} min{" "}
               <span
                 aria-hidden="true"

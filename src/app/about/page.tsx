@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { About } from "@/components/sections/about";
-import { Contact } from "@/components/sections/contact";
 import { Experience } from "@/components/sections/experience";
 import { Leadership } from "@/components/sections/leadership";
 import { Skills } from "@/components/sections/skills";
-import { Writing } from "@/components/sections/writing";
 import { profile } from "@/content";
-import { CONTAINER, LABEL_MUTED, WIDE_TITLE } from "@/lib/styles";
+import { CONTAINER, LABEL_MUTED, TITLE } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "About",
@@ -21,17 +19,15 @@ export const metadata: Metadata = {
   },
 };
 
-/** Everything that is not project work: who I am, where I worked, how to reach me. */
+/** Everything that is not project work: who I am, where I worked, what I do outside code. */
 export default function AboutPage() {
   return (
-    <main className={`${CONTAINER} pt-10 pb-8 sm:pt-14`}>
-      <header className="pb-14 sm:pb-20">
+    <main className={`${CONTAINER} pt-8 pb-24`}>
+      <header className="pb-12 sm:pb-16">
         <p className={LABEL_MUTED}>
           {profile.role} · {profile.location}
         </p>
-        <h1
-          className={`${WIDE_TITLE} mt-3 text-[clamp(28px,5.6vw,4.6rem)] text-foreground`}
-        >
+        <h1 className={`${TITLE} mt-3 text-[clamp(42px,7.4vw,112px)]`}>
           {profile.name}
         </h1>
         <p className="mt-6 max-w-[40rem] text-[1.2rem] leading-[1.55] text-pretty text-muted-foreground">
@@ -43,8 +39,6 @@ export default function AboutPage() {
         <Experience />
         <Skills />
         <Leadership />
-        <Writing />
-        <Contact />
       </div>
     </main>
   );

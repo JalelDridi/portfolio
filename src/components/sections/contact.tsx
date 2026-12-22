@@ -27,7 +27,7 @@ export function Contact() {
         </span>
         <CopyButton text={email} />
       </p>
-      <p className="mt-4 font-mono text-[0.8rem] text-muted-foreground">
+      <p className="mt-4 text-[1rem] text-muted-foreground">
         {profile.location}
         <LocalTime />
       </p>

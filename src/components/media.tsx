@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 import { BrowserFrame } from "./browser-frame";
 import { LazyVideo } from "./lazy-video";
 
-/** A phone outline around a tall screenshot or recording, in a thin dark frame. */
+/** A phone outline around a tall screenshot or recording, on a tinted panel. */
 function PhoneFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="border border-border bg-card px-5 py-8">
+    <div className="rounded-2xl bg-black/10 px-5 py-8">
       <div className="mx-auto w-full max-w-[17rem] overflow-hidden rounded-[2.25rem] border-[6px] border-bezel bg-black">
         {children}
       </div>
@@ -33,7 +33,7 @@ function Frame({
 }
 
 const CAPTION =
-  "text-left font-mono text-[0.8rem] leading-relaxed text-pretty text-muted-foreground";
+  "text-left text-[0.95rem] leading-relaxed text-pretty text-muted-foreground";
 
 export function ShotFigure({
   shot,

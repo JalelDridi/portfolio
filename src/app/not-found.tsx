@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LinkButton } from "@/components/link-button";
-import { CONTAINER, LABEL, WIDE_TITLE } from "@/lib/styles";
+import { CONTAINER, LABEL, TITLE } from "@/lib/styles";
 
 export const metadata: Metadata = { title: "Page not found" };
 
@@ -12,7 +12,7 @@ export default function NotFound() {
     >
       <p className={LABEL}>404</p>
       <h1
-        className={`${WIDE_TITLE} mt-3 max-w-[14ch] text-[clamp(28px,6.4vw,5.4rem)] text-red`}
+        className={`${TITLE} mt-3 max-w-[14ch] text-[clamp(28px,6.4vw,5.4rem)]`}
       >
         This page does not exist
       </h1>

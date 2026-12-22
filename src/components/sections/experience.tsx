@@ -11,7 +11,7 @@ export function Experience() {
             key={`${job.company}-${job.period}`}
             className="grid gap-x-8 gap-y-2 border-b border-border py-7 first:pt-0 sm:grid-cols-[10rem_minmax(0,1fr)]"
           >
-            <p className="font-mono text-[0.8rem] text-muted-foreground sm:pt-1.5">
+            <p className="text-[1rem] text-muted-foreground sm:pt-1.5">
               {job.period}
             </p>
             <div>
@@ -32,7 +32,7 @@ export function Experience() {
                   job.company
                 )}
               </h3>
-              <p className="mt-1.5 font-mono text-[0.8rem] text-muted-foreground">
+              <p className="mt-1.5 text-[1rem] text-muted-foreground">
                 {job.detail}
               </p>
               <p className="mt-3 max-w-[44rem] text-[1.05rem] leading-[1.6] text-pretty">

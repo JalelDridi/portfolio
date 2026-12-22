@@ -1,24 +1,18 @@
-/** Class names shared by the pages outside the home page's reel. */
+/** Class names shared by the pages outside the home page. */
 
-/** The page column: as wide as the episode pages, with their side margins. */
+/** The page column, with the home page's width and side margins. */
 export const CONTAINER =
-  "mx-auto w-full max-w-[calc(1360px+5.5rem)] px-4 sm:px-11";
+  "mx-auto w-full max-w-[1440px] px-[clamp(16px,4vw,56px)]";
 
-/** A small mono label in the red for small text. */
-export const LABEL =
-  "font-mono text-[0.8rem] tracking-[0.1em] text-brand uppercase";
+/** A small label in the page's colour. */
+export const LABEL = "text-[1rem] font-semibold text-brand";
 
 /** The same label, muted. */
-export const LABEL_MUTED =
-  "font-mono text-[0.8rem] tracking-[0.1em] text-muted-foreground uppercase";
+export const LABEL_MUTED = "text-[1rem] text-muted-foreground";
 
-/**
- * Wide capitals for a page or section title; the page adds the size and the
- * colour (red only at 28px or more).
- */
-export const WIDE_TITLE =
-  "font-display leading-[0.92] font-black tracking-[-0.03em] uppercase [font-stretch:125%] [overflow-wrap:anywhere] text-balance";
+/** A page or section title; the page adds the size. */
+export const TITLE =
+  "font-display leading-[1.02] font-bold tracking-normal text-foreground text-balance";
 
-/** A section title on /about: wide capitals at a moderate size, off-white. */
-export const SECTION_TITLE =
-  "mt-3 font-display text-[clamp(1.35rem,2.2vw,2.1rem)] leading-[1.02] font-extrabold tracking-[-0.02em] text-foreground uppercase [font-stretch:125%] [overflow-wrap:anywhere] text-balance";
+/** A section title on /about and the project pages. */
+export const SECTION_TITLE = `${TITLE} text-[clamp(1.9rem,3.4vw,3.2rem)]`;

@@ -6,13 +6,12 @@ import {
   StackLine,
 } from "@/components/episodes/episode-head";
 import { NextEpisode } from "@/components/episodes/next-episode";
-import { episodeFile } from "@/components/episodes/order";
 import { LinkButton } from "@/components/link-button";
 import { ClipFigure } from "@/components/media";
 import { PipelinePlayground } from "@/components/pipeline-playground";
-import { episodes, flagship, ui } from "@/content";
+import { episodes, flagship, projectColor, ui } from "@/content";
 import { formatShortDate } from "@/lib/dates";
-import { CONTAINER, LABEL, WIDE_TITLE } from "@/lib/styles";
+import { CONTAINER, SECTION_TITLE } from "@/lib/styles";
 import { articles } from "@/writing";
 
 const SLUG = "payout-ledger";
@@ -30,16 +29,13 @@ export const metadata: Metadata = {
   },
 };
 
-/** A section title in wide red capitals. */
-const TITLE = `${WIDE_TITLE} mt-3 text-[clamp(28px,4.6vw,3.6rem)] text-red`;
-
 /** The flagship as an episode: the recording, the four points, the playground, the notes. */
 export default function PayoutLedger() {
   const episode = episodes.find((item) => item.slug === SLUG);
   return (
-    <main className="pb-8">
+    <main>
       <EpisodeHead
-        file={episodeFile(SLUG)}
+        color={projectColor(SLUG)}
         title={flagship.name}
         summary={flagship.summary}
         facts={[
@@ -75,10 +71,12 @@ export default function PayoutLedger() {
       </EpisodeHead>
 
       <div className={`${CONTAINER} mt-16 sm:mt-24`}>
-        <ul className="grid max-w-[64rem] border-t border-border sm:grid-cols-2 sm:gap-x-12">
+        <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-12">
           {flagship.points.map((point) => (
             <li key={point.title} className="border-b border-border py-7">
-              <p className={LABEL}>{point.title}</p>
+              <h2 className="font-display text-[1.7rem] leading-tight font-bold">
+                {point.title}
+              </h2>
               <p className="mt-3 max-w-[32rem] text-[1.1rem] leading-[1.65] text-pretty">
                 {point.text}
               </p>
@@ -94,8 +92,7 @@ export default function PayoutLedger() {
           <PipelinePlayground
             intro={
               <div>
-                <p className={LABEL}>Try it</p>
-                <h2 id="playground-title" className={TITLE}>
+                <h2 id="playground-title" className={SECTION_TITLE}>
                   Break my pipeline.
                 </h2>
                 <p className="mt-5 text-[1.08rem] leading-[1.65] text-pretty text-muted-foreground">
@@ -118,15 +115,14 @@ export default function PayoutLedger() {
           aria-labelledby="writing-title"
           className="mt-20 border-t border-border pt-12 sm:mt-28 sm:pt-16"
         >
-          <p className={LABEL}>Notes</p>
-          <h2 id="writing-title" className={TITLE}>
+          <h2 id="writing-title" className={SECTION_TITLE}>
             Decisions, explained
           </h2>
           <p className="mt-5 max-w-[40rem] text-[1.08rem] leading-[1.65] text-pretty text-muted-foreground">
             Short pieces on choices I made in Payout Ledger: the options, the
             one I took and what it costs.
           </p>
-          <ol className="mt-10 max-w-[64rem] border-t border-border">
+          <ol className="mt-10 border-t border-border">
             {articles.map((article) => (
               <li
                 key={article.slug}
@@ -134,7 +130,7 @@ export default function PayoutLedger() {
               >
                 <time
                   dateTime={article.date}
-                  className="font-mono text-[0.8rem] text-muted-foreground sm:pt-1.5"
+                  className="text-[1rem] text-muted-foreground sm:pt-1.5"
                 >
                   {formatShortDate(article.date)}
                 </time>
@@ -151,7 +147,7 @@ export default function PayoutLedger() {
                     {article.summary}
                   </p>
                 </div>
-                <span className="font-mono text-[0.8rem] whitespace-nowrap text-muted-foreground sm:pt-1.5">
+                <span className="text-[1rem] whitespace-nowrap text-muted-foreground sm:pt-1.5">
                   {article.minutes} min{" "}
                   <span
                     aria-hidden="true"

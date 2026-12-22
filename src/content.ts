@@ -5,19 +5,19 @@ import type { DoorMotif, DoorPaint } from "@/lib/motifs";
 export const SITE_URL = "https://jaleldridi.vercel.app";
 
 export const site = {
-  version: "4.0.0",
+  version: "5.0.0",
   repo: "https://github.com/JalelDridi/portfolio",
 };
 
 /** Labels on the home page's reel and the case studies. */
 export const ui = {
   play: "Play episode",
-  back: "All episodes",
-  next: "Next episode",
+  back: "All work",
+  next: "Next project",
   earlier: "Earlier episodes",
   tagline: "Founding engineer · Bizerte, Tunisia · open to remote roles",
   /** The labels of the facts at the top of an episode page. */
-  facts: { role: "role", stack: "stack", links: "links" },
+  facts: { role: "Role", stack: "Stack", links: "Links" },
 };
 
 /** Every version of the site, newest first; the first is `site.version`. */
@@ -27,6 +27,17 @@ export const changelog: {
   title: string;
   items: string[];
 }[] = [
+  {
+    version: "5.0.0",
+    date: "2026-12-22",
+    title: "Plain words",
+    items: [
+      "The first screen says who I am and what I do, in one sentence.",
+      "Projects are panels in the colours of their products, with sharp screenshots and one fact each.",
+      "The JCI El Alia website and my roles in the chapter.",
+      "Funnel Display and Funnel Sans; white, black and one yellow. The file names and the red are gone.",
+    ],
+  },
   {
     version: "4.0.0",
     date: "2026-11-24",
@@ -127,14 +138,14 @@ export const shell = {
     { label: "contact", href: "/about#contact" },
   ],
   footer: {
-    changelog: "changelog",
-    source: "source",
+    changelog: "Changelog",
+    source: "Source",
     lastDeploy: "last deploy",
     /** The home page's footer: the ways to reach me, as on /about. */
     contact: [
-      { label: "github", href: profile.links.github },
-      { label: "linkedin", href: profile.links.linkedin },
-      { label: "email", href: `mailto:${profile.links.email}` },
+      { label: "GitHub", href: profile.links.github },
+      { label: "LinkedIn", href: profile.links.linkedin },
+      { label: "Email", href: `mailto:${profile.links.email}` },
     ],
   },
 };
@@ -1130,10 +1141,10 @@ export const education =
 export const about = {
   title: "From keeping servers up to moving money",
   portrait: {
-    src: "/me/portrait.jpg",
-    alt: "Mohamed Jalel Dridi, smiling, in a navy suit and glasses",
-    width: 460,
-    height: 460,
+    src: "/me/jalel.webp",
+    alt: "Mohamed Jalel Dridi, smiling, in glasses and a navy sweater",
+    width: 1150,
+    height: 1290,
   },
   paragraphs: [
     "I started on the infrastructure side. After two years of preparatory classes at IPEI El Manar I studied IT architecture and cloud computing at ESPRIT in Tunis, and my first paid work was at Pearls Consulting: deploying Laravel applications, automating releases, then building a field-inspection platform and the Kubernetes pipeline that shipped it.",
@@ -1174,8 +1185,8 @@ export const leadership = {
   organisation: {
     name: "JCI El Alia",
     detail: "Local chapter of Junior Chamber International · Bizerte, Tunisia",
-    href: "https://www.facebook.com/jcielalia",
-    linkLabel: "JCI El Alia on Facebook",
+    href: "https://jci-el-alia.pages.dev",
+    linkLabel: "The chapter’s website, which I built",
   },
   roles: [
     { year: "2022", role: "Secretary General" },
@@ -1204,3 +1215,140 @@ export const leadership = {
   bridge:
     "It is the same job as leading releases: agree a plan, split the work, keep people informed and make sure it ships.",
 };
+
+/** The home page. Every sentence here is Jalel's to approve. */
+export const home = {
+  headline: "I’m Jalel. I build the parts of an app that can’t go wrong.",
+  intro:
+    "Payments, messaging and releases. Founding engineer at Solvedblue, fully remote with US teams from Bizerte, Tunisia.",
+  portrait: {
+    src: "/me/jalel.webp",
+    alt: "Mohamed Jalel Dridi, smiling, in glasses and a navy sweater",
+    width: 1150,
+    height: 1290,
+  },
+  nav: [
+    { label: "Work", href: "/#work" },
+    { label: "About", href: "/about" },
+    { label: "CV", href: profile.links.cv },
+    { label: "Contact", href: "#contact" },
+  ],
+  /** Filled in word by word as the page scrolls; from the About text. */
+  statement:
+    "I ask what happens when a webhook is late, a deploy stops halfway or two requests race for one balance.",
+  career: { title: "Where I have worked", more: "More about me" },
+  also: { label: "Also built", slugs: ["tnpay", "deal-grader", "spyder"] },
+  contact: { title: "Hiring? Write to me.", note: profile.availability },
+};
+
+/** What a panel shows as its proof. */
+export type PanelProof =
+  | { kind: "count"; before?: string; from: number; to: number }
+  | { kind: "race"; total: number; paid: number }
+  | { kind: "steps"; steps: { year: string; role: string }[] };
+
+/** One project on the home page, in the colour of its product. */
+export type Panel = {
+  title: string;
+  line: string;
+  href: string;
+  action: string;
+  color: string;
+  proof: PanelProof;
+  caption?: string;
+  shots: { src: string; width: number; height: number; phone?: boolean }[];
+};
+
+export const panels: Panel[] = [
+  {
+    title: "Solvedblue",
+    line: "The web app and the sending engine of a US business messaging platform. My job today.",
+    href: "/work/solvedblue",
+    action: "See how it works",
+    color: "#0b57d6",
+    proof: { kind: "count", before: "530 to ", from: 530, to: 2 },
+    caption: "accessibility failures, after the redesign I led",
+    shots: [{ src: "/work/solvedblue-home.png", width: 1440, height: 900 }],
+  },
+  {
+    title: "Payout Ledger",
+    line: "Watches the money a marketplace owes its sellers. Open source, with a live demo.",
+    href: "/work/payout-ledger",
+    action: "Try to break it",
+    color: "#171717",
+    proof: { kind: "race", total: 25, paid: 10 },
+    caption:
+      "25 payouts race for a balance that covers 10. Exactly 10 go through.",
+    shots: [
+      { src: "/demo/payout-ledger-poster.jpg", width: 1440, height: 900 },
+    ],
+  },
+  {
+    title: "Potluck",
+    line: "Payments, live shopping and chat for home bakers in the US.",
+    href: "/work/potluck",
+    action: "See how it worked",
+    color: "#8c2f39",
+    proof: { kind: "count", from: 0, to: 14 },
+    caption: "attack tests on the checkout",
+    shots: [
+      {
+        src: "/work/potluck-feed-phone.jpg",
+        width: 780,
+        height: 1688,
+        phone: true,
+      },
+      {
+        src: "/work/potluck-item-phone.jpg",
+        width: 780,
+        height: 1688,
+        phone: true,
+      },
+    ],
+  },
+  {
+    title: "JCI El Alia",
+    line: "The website of the youth leadership chapter I lead, in English, French and Arabic.",
+    href: "https://jci-el-alia.pages.dev",
+    action: "Visit the site",
+    color: "#17112e",
+    proof: { kind: "steps", steps: leadership.roles },
+    shots: [
+      { src: "/work/jci-el-alia.jpg", width: 1440, height: 900 },
+      {
+        src: "/work/jci-el-alia-phone.jpg",
+        width: 780,
+        height: 1688,
+        phone: true,
+      },
+    ],
+  },
+  {
+    title: "Kora",
+    line: "Daily football games for Tunisia, in Derja and French.",
+    href: "/work/kora",
+    action: "See how it works",
+    color: "#0c5c3b",
+    proof: { kind: "count", from: 0, to: 8 },
+    caption: "tries to guess the player of the day",
+    shots: [{ src: "/work/kora-chkoun.png", width: 1280, height: 1306 }],
+  },
+];
+
+/** The colours of the projects without a panel on the home page. */
+const COLORS: Record<string, string> = {
+  tnpay: "#1f3a5f",
+  "deal-grader": "#0b6b3a",
+  spyder: "#5b2a6e",
+  "inspection-platform": "#7a4312",
+  "event-orchestrator": "#0f4c5c",
+};
+
+/** The colour a project's page opens in: its panel's, or its own. */
+export function projectColor(slug: string) {
+  return (
+    panels.find((panel) => panel.href === `/work/${slug}`)?.color ??
+    COLORS[slug] ??
+    "#171717"
+  );
+}

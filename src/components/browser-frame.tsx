@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/** A thin dark frame around a screenshot or video; its bar shows the address. */
+/** A thin frame around a screenshot or video; its bar shows the address. */
 export function BrowserFrame({
   url,
   note,
@@ -15,12 +15,15 @@ export function BrowserFrame({
 }) {
   return (
     <div
-      className={cn("overflow-hidden border border-border bg-card", className)}
+      className={cn(
+        "overflow-hidden rounded-2xl border border-border bg-card text-foreground",
+        className,
+      )}
     >
-      <div className="flex items-center gap-[7px] border-b border-border px-3.5 py-[11px] font-mono text-xs text-muted-foreground">
+      <div className="flex items-center gap-[7px] border-b border-border px-3.5 py-[11px] text-sm text-muted-foreground">
         <span
           aria-hidden="true"
-          className="size-[9px] shrink-0 rounded-full bg-red"
+          className="size-[9px] shrink-0 rounded-full bg-border"
         />
         <span
           aria-hidden="true"
