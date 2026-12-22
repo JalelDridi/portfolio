@@ -39,13 +39,10 @@ export function FactLinks({
         <li key={link.href}>
           <a
             href={link.href}
-            className="underline decoration-border underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
+            className="underline decoration-white/50 underline-offset-4 transition-colors hover:decoration-white"
           >
             {link.label}
-            <span aria-hidden="true" className="text-brand">
-              {" "}
-              ↗
-            </span>
+            <span aria-hidden="true"> ↗</span>
           </a>
         </li>
       ))}
@@ -54,59 +51,61 @@ export function FactLinks({
 }
 
 /**
- * The top of an episode page: the way back, the file name, the title in wide
- * red capitals, the summary and the facts on the left, the lead picture on the
- * right. One column below 900px. The whole head is wiped in from the top once.
+ * The top of a project page: a panel in the product's colour with the title,
+ * the summary and the facts on the left and the lead picture on the right.
+ * One column below 900px. The panel rises into place once.
  */
 export function EpisodeHead({
-  file,
+  color,
   title,
   summary,
   facts,
   children,
 }: {
-  file: string;
+  color: string;
   title: string;
   summary: string;
   facts: { label: string; value: ReactNode }[];
   children: ReactNode;
 }) {
   return (
-    <header className={`episode-head ${CONTAINER} pt-4 sm:pt-6`}>
+    <header className={`${CONTAINER} pt-2`}>
       <Link
-        href="/"
-        className="font-mono text-sm text-muted-foreground lowercase transition-colors hover:text-foreground"
+        href="/#work"
+        className="text-[1.05rem] text-muted-foreground transition-colors hover:text-foreground"
       >
         <span aria-hidden="true">← </span>
         {ui.back}
       </Link>
-      <div className="mt-10 grid items-start gap-x-14 gap-y-12 min-[900px]:mt-12 min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div
+        className="episode-head mt-5 grid items-center gap-x-14 gap-y-10 rounded-[28px] p-6 text-white sm:p-12 min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+        style={{ backgroundColor: color }}
+      >
         <div className="min-w-0">
-          <p className="font-mono text-[0.85rem] text-muted-foreground sm:text-[0.9rem]">
-            {file}
-          </p>
           <h1
-            className="episode-title mt-3 font-display font-black text-red uppercase"
+            className="episode-title font-display font-bold"
             style={titleStyle(title)}
           >
             {title}
           </h1>
-          <p className="mt-6 max-w-[40ch] text-[1.15rem] leading-[1.55] text-pretty sm:text-[1.2rem]">
+          <p className="mt-6 max-w-[36ch] text-[1.25rem] leading-[1.45] text-pretty">
             {summary}
           </p>
-          <dl className="mt-9 border-t border-border font-mono text-[0.85rem]">
+          <dl className="mt-9 text-[1rem]">
             {facts.map((fact) => (
               <div
                 key={fact.label}
-                className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 border-b border-border py-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]"
+                className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 border-t border-white/25 py-3"
               >
-                <dt className="text-muted-foreground">{fact.label}</dt>
-                <dd className="min-w-0 text-pretty">{fact.value}</dd>
+                <dt className="text-white/80">{fact.label}</dt>
+                <dd className="min-w-0 font-semibold text-pretty">
+                  {fact.value}
+                </dd>
               </div>
             ))}
           </dl>
         </div>
-        <div className="min-w-0">{children}</div>
+        <div className="min-w-0 [&_figcaption]:text-white/85">{children}</div>
       </div>
     </header>
   );

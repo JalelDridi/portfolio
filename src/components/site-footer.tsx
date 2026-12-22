@@ -1,51 +1,37 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { shell, site } from "@/content";
+import { home, profile, shell, site } from "@/content";
+import { CopyButton } from "./copy-button";
+import css from "./home/home.module.css";
+import { LocalTime } from "./local-time";
 
-/**
- * One mono line: version, changelog, source, deploy date. On the home page,
- * the same line carries the ways to reach me instead.
- */
+/** The invitation to write, at the end of every page; `#contact` leads here. */
 export function SiteFooter({ lastDeploy }: { lastDeploy: string }) {
-  if (usePathname() === "/")
-    return (
-      <footer className="border-t border-border">
-        <p className="px-4 py-6 font-mono text-[0.8rem] text-muted-foreground sm:px-11">
-          {shell.footer.contact.map((link, index) => (
-            <span key={link.href}>
-              {index > 0 && " · "}
-              <a
-                className="underline underline-offset-4 hover:text-foreground"
-                href={link.href}
-              >
-                {link.label}
-              </a>
-            </span>
-          ))}
-        </p>
-      </footer>
-    );
+  const { email } = profile.links;
   return (
-    <footer className="mt-16 border-t border-border">
-      <p className="px-4 py-6 font-mono text-[0.8rem] text-muted-foreground sm:px-11">
-        v{site.version} ·{" "}
-        <Link
-          className="underline underline-offset-4 hover:text-foreground"
-          href="/changelog"
-        >
-          {shell.footer.changelog}
-        </Link>{" "}
-        ·{" "}
-        <a
-          className="underline underline-offset-4 hover:text-foreground"
-          href={site.repo}
-        >
-          {shell.footer.source}
-        </a>{" "}
-        · {shell.footer.lastDeploy} {lastDeploy}
-      </p>
+    <footer id="contact" className={css.footer}>
+      <div className={css.wrap}>
+        <h2>{home.contact.title}</h2>
+        <p className={css.email}>
+          <a href={`mailto:${email}`}>{email}</a>
+          <CopyButton text={email} />
+        </p>
+        <p className="mt-5">
+          {home.contact.note}. {profile.location}
+          <LocalTime />
+        </p>
+        <p className={css.links}>
+          {shell.footer.contact.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+          <Link href="/changelog">{shell.footer.changelog}</Link>
+          <a href={site.repo}>{shell.footer.source}</a>
+          <span>
+            v{site.version}, {shell.footer.lastDeploy} {lastDeploy}
+          </span>
+        </p>
+      </div>
     </footer>
   );
 }

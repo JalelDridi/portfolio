@@ -1,30 +1,21 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Mono, Onest } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { profile, SITE_URL } from "@/content";
 import "./globals.css";
 
-// Titles: the variable font with its width axis, so it can be set at 125%.
-const archivo = Archivo({
+// Titles, then text.
+const funnel = Funnel_Display({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  weight: "700",
+  variable: "--font-funnel",
 });
-
-// Labels, the header and the home page.
-const plexMono = IBM_Plex_Mono({
+const funnelSans = Funnel_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-mono",
-});
-
-// Long case-study text.
-const onest = Onest({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-onest",
+  weight: ["400", "600"],
+  variable: "--font-funnel-sans",
 });
 
 // Evaluated when the page is built, so it is the date of the deploy.
@@ -57,10 +48,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${archivo.variable} ${plexMono.variable} ${onest.variable}`}
-    >
+    <html lang="en" className={`${funnel.variable} ${funnelSans.variable}`}>
       <body>
         <Providers>
           <a

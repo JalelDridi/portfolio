@@ -2,7 +2,7 @@ import { skills } from "@/content";
 import { LABEL_MUTED } from "@/lib/styles";
 import { Section } from "../section";
 
-/** One row per group: its name in mono, then the tools. */
+/** One row per group: its name, then the tools. */
 export function Skills() {
   return (
     <Section

@@ -4,24 +4,24 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Episodes: black, off-white and one red. Dark only. */
+/* White, near black, one yellow; the other colours belong to the products. */
 :root {
-  color-scheme: dark;
-  --radius: 0;
-  --background: #070707;
-  /* Panels: the episode list, frames. */
-  --card: #0e0e0e;
-  --wall-2: #0e0e0e;
-  --foreground: #ece8e1;
-  --muted-foreground: #9a968f;
+  color-scheme: light;
+  --radius: 1rem;
+  --background: #fff;
+  /* Panels and frames. */
+  --card: #f5f5f4;
+  --wall-2: #f5f5f4;
+  --foreground: #141414;
+  --muted-foreground: #565656;
   /* Hairlines. */
-  --border: #2a2927;
-  /* The title red, for large type only (28px or more). */
-  --red: #e10600;
-  /* The red for small text and the focus ring: 4.5:1 or more on the background. */
-  --brand: #ff4a3d;
+  --border: #dcdcda;
+  --red: #c21807;
+  /* Links, labels and marks; a project page sets it to its own colour. */
+  --brand: #0b57d6;
+  --yellow: #ffd02e;
   /* The bezel of a phone frame around a screenshot. */
-  --bezel: #1d1c1b;
+  --bezel: #111;
 
   /* The shadcn tokens follow the ones above. */
   --card-foreground: var(--foreground);
@@ -60,15 +60,14 @@
   --color-ring: var(--ring);
   --color-brand: var(--brand);
   --color-bezel: var(--bezel);
+  --color-yellow: var(--yellow);
   --color-red: var(--red);
   --color-wall-2: var(--wall-2);
-  /* Titles: Archivo, set wide (font-stretch: 125%) where it is used. */
-  --font-display: var(--font-archivo), "Arial Black", sans-serif;
-  --font-heading: var(--font-archivo), "Arial Black", sans-serif;
-  /* Long case-study text. */
-  --font-sans: var(--font-onest), system-ui, sans-serif;
-  /* Labels, the header and the home page. */
-  --font-mono: var(--font-plex-mono), ui-monospace, Consolas, monospace;
+  --font-display: var(--font-funnel), system-ui, sans-serif;
+  --font-heading: var(--font-funnel), system-ui, sans-serif;
+  --font-sans: var(--font-funnel-sans), system-ui, sans-serif;
+  /* Code blocks only. */
+  --font-mono: ui-monospace, Consolas, Menlo, monospace;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -247,55 +246,50 @@
 }
 
 /*
- * Episode pages. The head is wiped in from the top once, unless motion is
- * reduced. A title is sized from its longest word (`--longest`, in
- * characters, set inline) so that word fits its column at every width;
- * `overflow-wrap: anywhere` is the safety net.
- * The floor is 24px (WCAG large text; the red is about 4:1 here), reached
- * only by a 12-letter word on a screen narrower than about 330px.
+ * Project pages. The head is a panel in the product's colour that rises into
+ * place once, unless motion is reduced. A title is sized from its longest
+ * word (`--longest`, in characters, set inline) so that word fits its column.
  */
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
     .episode-head {
-      animation: episode-wipe 0.5s cubic-bezier(0.7, 0, 0.2, 1) both;
+      animation: episode-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
-  }
-  .episode-title,
-  .episode-next-title {
-    font-stretch: 125%;
-    line-height: 0.9;
-    letter-spacing: -0.03em;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
   }
   .episode-title {
-    --column: calc(100vw - 2rem);
-    font-size: clamp(24px, calc(var(--column) / (var(--longest) * 0.9)), 88px);
+    --column: calc(100vw - 5rem);
+    font-size: clamp(24px, calc(var(--column) / (var(--longest) * 0.62)), 84px);
+    line-height: 1;
+    letter-spacing: 0;
+    text-wrap: balance;
   }
-  .episode-next-title {
-    --column: calc(100vw - 2rem);
-    font-size: clamp(24px, calc(var(--column) / (var(--longest) * 0.9)), 64px);
-  }
-  @media (min-width: 640px) {
-    .episode-title,
-    .episode-next-title {
-      --column: calc(100vw - 6.5rem);
-    }
-  }
-  /* Two columns: the title gets 5/12 of the row, less the 56px gap. */
   @media (min-width: 900px) {
     .episode-title {
-      --column: calc((min(100vw - 6.5rem, 1360px) - 56px) * 5 / 12);
+      --column: calc((min(100vw, 1440px) - 15rem) * 5 / 12);
     }
   }
 }
 
-@keyframes episode-wipe {
-  from {
-    clip-path: inset(0 0 100% 0);
+/* Tied to the scroll position where the browser can; elsewhere it stands still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
   }
-  to {
-    clip-path: inset(0);
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(70px);
+  }
+}
+
+@keyframes episode-rise {
+  from {
+    transform: translateY(60px) scale(0.97);
   }
 }
 

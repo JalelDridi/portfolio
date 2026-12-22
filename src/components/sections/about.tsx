@@ -1,18 +1,15 @@
 import Image from "next/image";
-import { about, shell } from "@/content";
+import { about } from "@/content";
 import { LABEL_MUTED } from "@/lib/styles";
 import { Section } from "../section";
-import { WorldClocks } from "../world-clocks";
 
-const LABEL = shell.nav.find((item) => item.href === "/about")?.label ?? "";
-
-/** The story, the facts and the clocks at the right; the portrait under the title. */
+/** The story, and the facts at the right; the portrait under the title. */
 export function About() {
-  const { portrait, figure } = about;
+  const { portrait } = about;
   return (
     <Section
       id="about"
-      label={LABEL}
+      label="My story"
       title={about.title}
       aside={
         <figure className="mt-10 max-w-[26rem]">
@@ -23,11 +20,8 @@ export function About() {
             height={portrait.height}
             sizes="(min-width: 640px) 442px, calc(100vw - 2rem)"
             loading="eager"
-            className="aspect-square w-full object-cover"
+            className="w-full rounded-[28px] bg-yellow pt-8"
           />
-          <figcaption className="mt-3 font-mono text-[0.8rem] text-muted-foreground">
-            {figure.label} · {figure.coordinates}
-          </figcaption>
         </figure>
       }
     >
@@ -52,16 +46,6 @@ export function About() {
           </div>
         ))}
       </dl>
-
-      <div className="mt-12">
-        <WorldClocks
-          clocks={about.clocks}
-          className="grid-cols-2 min-[640px]:grid-cols-4"
-        />
-        <p className="mt-6 text-[0.95rem] text-muted-foreground">
-          {about.clocksCaption}
-        </p>
-      </div>
     </Section>
   );
 }

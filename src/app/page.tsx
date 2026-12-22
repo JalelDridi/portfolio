@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { Reel } from "@/components/episodes/reel";
+import { Career, Statement } from "@/components/home/career";
+import { Hero } from "@/components/home/hero";
+import css from "@/components/home/home.module.css";
+import { Work } from "@/components/home/work";
 import {
-  earlierEpisodes,
-  episodes,
   experience,
   flagship,
+  home,
   profile,
+  projects,
   SITE_URL,
   skills,
-  ui,
 } from "@/content";
 
 // Tells search engines who this page is about, in their own vocabulary.
@@ -40,42 +42,43 @@ const jsonLd = {
   },
 };
 
+/** One screen for who I am, then the work, then where I have worked. */
 export default function Home() {
   return (
-    <main>
+    <div className={css.page}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Reel episodes={episodes} />
-      {/* Older work, quietly, under the reel. */}
-      <section
-        aria-labelledby="earlier"
-        className="px-4 pt-14 pb-20 font-mono sm:px-11"
-      >
-        <h2
-          id="earlier"
-          className="text-[0.8rem] tracking-[0.08em] text-muted-foreground uppercase"
-        >
-          {ui.earlier}
-        </h2>
-        <ul className="mt-4 max-w-3xl border-t border-border">
-          {earlierEpisodes.map((episode) => (
-            <li key={episode.href} className="border-b border-border">
-              <Link
-                href={episode.href}
-                className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3 text-[0.85rem] text-muted-foreground transition-colors hover:text-foreground"
-              >
-                <span>{episode.file}</span>
-                <span className="text-foreground">{episode.title}</span>
-                <span className="tabular-nums">{episode.year}</span>
+      <main>
+        <div className={css.wrap}>
+          <Hero />
+          <section id="work" aria-label="Work">
+            <h2 className="sr-only">Work</h2>
+            <Work />
+            <p className={css.also}>
+              <span>{home.also.label}</span>
+              {home.also.slugs.map((slug) => (
+                <Link key={slug} href={`/work/${slug}`}>
+                  {projects.find((project) => project.slug === slug)?.title}
+                </Link>
+              ))}
+            </p>
+          </section>
+          <Statement />
+          <section aria-labelledby="career" className={css.careerSection}>
+            <div>
+              <h2 id="career">{home.career.title}</h2>
+              <Link href="/about" className="underline underline-offset-4">
+                {home.career.more}
               </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </main>
+            </div>
+            <Career />
+          </section>
+        </div>
+      </main>
+    </div>
   );
 }

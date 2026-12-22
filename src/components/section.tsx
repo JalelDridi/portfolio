@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { LABEL, SECTION_TITLE } from "@/lib/styles";
 
 /**
- * A section of /about: a hairline above, then the mono label, the title and
+ * A section of /about: a hairline above, then the label, the title and
  * an optional description and aside at the left, and the content at the
  * right. One column below 1024px.
  */
@@ -30,7 +30,7 @@ export function Section({
     >
       <div>
         <p className={LABEL}>{label}</p>
-        <h2 id={`${id}-title`} className={SECTION_TITLE}>
+        <h2 id={`${id}-title`} className={`mt-2 ${SECTION_TITLE}`}>
           {title}
         </h2>
         {description && (

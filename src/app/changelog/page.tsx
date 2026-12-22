@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { changelog } from "@/content";
 import { formatShortDate } from "@/lib/dates";
-import { CONTAINER, LABEL_MUTED, WIDE_TITLE } from "@/lib/styles";
+import { CONTAINER, LABEL_MUTED, TITLE } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Changelog",
@@ -17,16 +17,14 @@ export const metadata: Metadata = {
 
 export default function ChangelogPage() {
   return (
-    <main className={`${CONTAINER} pt-10 pb-8 sm:pt-14`}>
+    <main className={`${CONTAINER} pt-10 pb-24 sm:pt-14`}>
       <p className={LABEL_MUTED}>Site</p>
-      <h1
-        className={`${WIDE_TITLE} mt-3 text-[clamp(28px,6.4vw,5.4rem)] text-red`}
-      >
+      <h1 className={`${TITLE} mt-3 text-[clamp(28px,6.4vw,5.4rem)]`}>
         Changelog
       </h1>
       <p className="mt-6 max-w-3xl text-[1.25rem] text-pretty text-muted-foreground">
         Every version of this site, newest first. The version number is in the
-        status strip at the bottom of every page.
+        footer of every page.
       </p>
       <ol className="mt-12 max-w-[64rem] border-t border-border">
         {changelog.map((entry) => (
@@ -34,16 +32,16 @@ export default function ChangelogPage() {
             key={entry.version}
             className="grid gap-x-8 gap-y-3 border-b border-border py-8 md:grid-cols-[11rem_1fr]"
           >
-            <div className="font-mono text-[0.8rem] tracking-[0.1em] text-muted-foreground">
+            <div className="text-[1rem] text-muted-foreground">
               <p className="text-[0.95rem] font-medium tracking-normal text-brand">
                 v{entry.version}
               </p>
-              <p className="mt-1 uppercase">
+              <p className="mt-1">
                 <time dateTime={entry.date}>{formatShortDate(entry.date)}</time>
               </p>
             </div>
             <div className="min-w-0">
-              <h2 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] leading-tight font-extrabold tracking-[-0.03em] text-balance">
+              <h2 className="font-display text-[clamp(1.6rem,3vw,2.2rem)] leading-tight font-bold tracking-[-0.012em] text-balance">
                 {entry.title}
               </h2>
               <ul className="mt-4 grid max-w-[40rem] gap-2 text-[1.08rem] leading-[1.65]">
@@ -51,7 +49,7 @@ export default function ChangelogPage() {
                   <li key={item} className="grid grid-cols-[1.2rem_1fr] gap-2">
                     <span
                       aria-hidden="true"
-                      className="mt-[0.62rem] size-[0.4rem] bg-brand"
+                      className="mt-[0.62rem] size-[0.4rem] rounded-full bg-brand"
                     />
                     <span className="text-pretty">{item}</span>
                   </li>

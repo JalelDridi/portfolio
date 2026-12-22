@@ -1,30 +1,30 @@
 import Link from "next/link";
 import { titleStyle } from "@/components/episodes/episode-head";
 import { episodeAfter } from "@/components/episodes/order";
-import { ui } from "@/content";
+import { projectColor, ui } from "@/content";
 
-/** The link to the following episode, at the foot of every episode page. */
+/** The next project, as a panel in its own colour, at the foot of every project page. */
 export function NextEpisode({ slug }: { slug: string }) {
   const next = episodeAfter(slug);
   return (
     <Link
       href={next.href}
-      className="group mt-8 block border-y border-border py-10 sm:py-14"
+      className="group mt-8 mb-16 block rounded-[28px] p-6 text-white transition-transform duration-500 hover:scale-[1.012] sm:p-12"
+      style={{
+        backgroundColor: projectColor(next.href.split("/").pop() ?? ""),
+      }}
     >
-      <span className="font-mono text-[0.8rem] tracking-[0.1em] text-brand uppercase">
+      <span className="text-[1.1rem]">
         {ui.next}{" "}
         <span
           aria-hidden="true"
-          className="inline-block transition-transform group-hover:translate-x-1"
+          className="inline-block transition-transform group-hover:translate-x-2"
         >
           →
         </span>
       </span>
-      <span className="mt-4 block font-mono text-[0.85rem] text-muted-foreground transition-colors group-hover:text-foreground">
-        {next.file}
-      </span>
       <span
-        className="episode-next-title mt-3 block font-display font-black text-red uppercase"
+        className="episode-title mt-3 block font-display font-bold"
         style={titleStyle(next.title)}
       >
         {next.title}

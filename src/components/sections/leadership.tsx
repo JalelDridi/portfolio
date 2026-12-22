@@ -2,7 +2,7 @@ import { leadership } from "@/content";
 import { LABEL_MUTED } from "@/lib/styles";
 import { Section } from "../section";
 
-/** The three JCI roles in order, the chapter, its year, and the town it is named after. */
+/** The three JCI roles in order, the chapter and its year. */
 export function Leadership() {
   const { organisation, roles, activity, also } = leadership;
   return (
@@ -18,7 +18,7 @@ export function Leadership() {
             key={item.year}
             className="grid grid-cols-[5rem_minmax(0,1fr)] items-baseline gap-x-6 border-b border-border py-4 first:pt-0 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-x-8"
           >
-            <span className="font-mono text-[0.8rem] text-muted-foreground">
+            <span className="text-[1rem] text-muted-foreground">
               {item.year}
             </span>{" "}
             <span className="text-[1.3rem] leading-[1.3] font-semibold">
@@ -33,7 +33,7 @@ export function Leadership() {
       </p>
       <a
         href={organisation.href}
-        className="mt-2 inline-block font-mono text-[0.9rem] underline decoration-border underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
+        className="mt-2 inline-block text-[1.05rem] underline decoration-border underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
       >
         {organisation.linkLabel}
         <span aria-hidden="true" className="text-brand">
@@ -61,7 +61,6 @@ export function Leadership() {
             {item.role} · {item.organisation}
           </p>
         ))}
-        <p className="text-muted-foreground">{leadership.place}</p>
       </div>
     </Section>
   );

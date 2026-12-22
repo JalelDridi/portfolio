@@ -1,0 +1,425 @@
+/* The home page: white, black type, and the colours of the products. */
+.page {
+  --ink: #141414;
+  --ring: #141414;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-funnel-sans), system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+  /* Pictures and rows slide in from the side; clip keeps the panels sticky. */
+  overflow-x: clip;
+}
+.page h1,
+.page h2,
+.page h3,
+.footer h2,
+.number,
+.statement {
+  font-family: var(--font-funnel), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.page a:focus-visible,
+.footer a:focus-visible,
+.footer button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.wrap {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 56px);
+}
+.header {
+  font-size: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 22px;
+  font-weight: 600;
+}
+.header nav {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 32px);
+}
+.header nav a,
+.links a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px
+    no-repeat;
+  padding-block: 3px;
+  transition: background-size 0.3s;
+}
+.header nav a:hover,
+.links a:hover {
+  background-size: 100% 2px;
+}
+
+/* First screen */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: end;
+  padding-block: 12px clamp(56px, 8vw, 110px);
+}
+.headline {
+  font-size: clamp(42px, 6.5vw, 100px);
+  line-height: 1;
+  text-wrap: balance;
+}
+.word {
+  display: inline-block;
+  animation: focus 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes focus {
+  from {
+    opacity: 0.01;
+    filter: blur(14px);
+    transform: translateY(0.35em);
+  }
+}
+.intro {
+  margin-top: 26px;
+  max-width: 33em;
+  font-size: clamp(19px, 1.7vw, 24px);
+  color: #444;
+}
+.portrait {
+  position: relative;
+}
+.portraitPanel {
+  position: absolute;
+  inset: 16% 0 0;
+}
+.portraitPanel div {
+  height: 100%;
+  border-radius: 28px;
+  background: #ffd02e;
+  transform-origin: bottom;
+  animation: grow 0.9s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.portraitPhoto {
+  position: relative;
+  /* The photo stays inside the panel's sides and base, and rises above its top. */
+  clip-path: inset(-20% 0 0 0 round 0 0 28px 28px);
+}
+.portraitPhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: rise 1s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* Projects */
+.stack {
+  list-style: none;
+}
+.slot {
+  padding-bottom: 24px;
+}
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  height: 640px;
+  overflow: hidden;
+  border-radius: 28px;
+  color: #fff;
+  transform-origin: top;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3.2vw, 48px);
+}
+.text h3 {
+  letter-spacing: 0.005em;
+  font-size: clamp(38px, 4.4vw, 64px);
+  line-height: 1;
+}
+.text > p {
+  margin-top: 16px;
+  max-width: 21em;
+  font-size: clamp(18px, 1.6vw, 22px);
+}
+.proof {
+  margin-top: auto;
+}
+.proof > p {
+  max-width: 22em;
+}
+.number {
+  font-size: clamp(60px, 7vw, 100px);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 6px;
+  max-width: 330px;
+  margin-bottom: 10px;
+}
+.dots i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #4a4a4a;
+}
+.dots i[data-paid] {
+  background: #ffd02e;
+}
+[data-play] .dots i {
+  animation: settle 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@keyframes settle {
+  from {
+    transform: translateX(-40px) scale(0.2);
+    background: #fff;
+  }
+}
+.steps {
+  list-style: none;
+  font-size: clamp(20px, 1.9vw, 26px);
+  font-weight: 600;
+}
+.steps li {
+  padding-block: 7px;
+  border-top: 1px solid rgb(255 255 255 / 0.28);
+}
+.steps span {
+  display: inline-block;
+  width: 3.4em;
+  font-weight: 400;
+}
+[data-play] .steps li {
+  animation: step 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes step {
+  from {
+    transform: translateX(-28px);
+    opacity: 0;
+  }
+}
+.open {
+  align-self: flex-start;
+  margin-top: 22px;
+  padding: 12px 20px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+}
+.open span {
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.25s;
+}
+.open:hover span {
+  transform: translateX(5px);
+}
+.shots {
+  position: relative;
+}
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card:hover .shots img {
+  transform: translateY(-14px);
+}
+.screen {
+  position: absolute;
+  top: 72px;
+  left: 20px;
+  width: 125%;
+}
+.screen img {
+  border-radius: 14px;
+}
+.phone {
+  position: absolute;
+  top: 56px;
+  left: 6%;
+  width: min(42%, 300px);
+}
+.phone[data-second] {
+  top: 130px;
+  left: 53%;
+}
+/* Beside a desktop screenshot the phone keeps to the corner. */
+.screen + .phone[data-second] {
+  top: auto;
+  bottom: -70px;
+  left: 71%;
+  width: 25%;
+}
+.phone img {
+  border: 6px solid #111;
+  border-radius: 34px;
+}
+.also {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding-block: 24px clamp(70px, 9vw, 130px);
+  font-size: clamp(20px, 1.8vw, 26px);
+}
+.also a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* The sentence and the career */
+.statement {
+  max-width: 17em;
+  font-size: clamp(34px, 5.2vw, 76px);
+  line-height: 1.08;
+  text-wrap: pretty;
+}
+.careerSection {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px;
+  padding-block: clamp(80px, 11vw, 160px);
+}
+.careerSection h2 {
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 1.02;
+  margin-bottom: 20px;
+}
+.career {
+  position: relative;
+  padding-left: 32px;
+}
+.line {
+  position: absolute;
+  inset: 8px auto 8px 0;
+  width: 5px;
+  border-radius: 5px;
+  background: #0b57d6;
+  transform-origin: top;
+}
+.career ol {
+  list-style: none;
+}
+.career li {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr);
+  gap: 4px 24px;
+  padding-block: 18px;
+}
+.career li > span {
+  padding-top: 5px;
+  color: #555;
+}
+.career h3 {
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+/* The end */
+.footer {
+  color: #141414;
+  font-size: 18px;
+  background: #ffd02e;
+  padding-block: clamp(60px, 8vw, 110px) 36px;
+}
+.footer h2 {
+  font-size: clamp(46px, 9vw, 140px);
+  line-height: 0.98;
+}
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 28px;
+  font-size: clamp(19px, 2.2vw, 30px);
+  font-weight: 600;
+}
+.email a {
+  overflow-wrap: anywhere;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: clamp(50px, 7vw, 100px);
+}
+
+@media (min-width: 860px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .slot {
+    position: sticky;
+  }
+  .card {
+    height: min(720px, calc(100svh - 130px));
+  }
+}
+@media (max-width: 859px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .portrait {
+    max-width: 420px;
+  }
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 300px;
+    height: auto;
+  }
+  .proof {
+    margin-top: 32px;
+  }
+  .screen {
+    top: 8px;
+    left: 24px;
+    width: 150%;
+  }
+  .phone {
+    top: 8px;
+    width: 42%;
+  }
+  .phone[data-second] {
+    top: 44px;
+  }
+  .screen + .phone[data-second] {
+    bottom: -40px;
+    left: 68%;
+    width: 27%;
+  }
+  .screen + .phone img {
+    border-width: 4px;
+    border-radius: 18px;
+  }
+  .careerSection,
+  .career li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* On a phone the panels pile up too, each pinned by its own top. */
+@media (max-width: 859px) and (min-height: 780px) and (prefers-reduced-motion: no-preference) {
+  .slot {
+    position: sticky;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transform: none !important;
+  }
+}

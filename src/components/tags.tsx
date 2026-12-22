@@ -4,7 +4,7 @@ export function Tags({ items }: { items: string[] }) {
       {items.map((item) => (
         <li
           key={item}
-          className="border border-border px-2 py-0.5 font-mono text-[0.8rem] text-muted-foreground"
+          className="rounded-full bg-card px-3 py-1 text-[0.95rem] text-muted-foreground"
         >
           {item}
         </li>

@@ -7,7 +7,7 @@ import { Rise } from "@/components/rise";
 import { Tags } from "@/components/tags";
 import { profile, SITE_URL } from "@/content";
 import { formatShortDate } from "@/lib/dates";
-import { CONTAINER, LABEL, LABEL_MUTED, WIDE_TITLE } from "@/lib/styles";
+import { CONTAINER, LABEL, LABEL_MUTED, TITLE } from "@/lib/styles";
 import { articles, type Block } from "@/writing";
 
 export function generateStaticParams() {
@@ -69,7 +69,7 @@ function BlockView({ block }: { block: Block }) {
   switch (block.kind) {
     case "h2":
       return (
-        <h2 className="mt-8 font-display text-[clamp(1.7rem,3.4vw,2.3rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance">
+        <h2 className="mt-8 font-display text-[clamp(1.7rem,3.4vw,2.3rem)] leading-[1.05] font-bold tracking-[-0.012em] text-balance">
           {block.text}
         </h2>
       );
@@ -101,7 +101,7 @@ function BlockView({ block }: { block: Block }) {
       );
     case "code":
       return (
-        <figure className="overflow-hidden border border-border bg-card">
+        <figure className="overflow-hidden rounded-2xl bg-card">
           <figcaption className="flex items-center justify-between gap-3 border-b border-border px-3.5 py-2.5 font-mono text-[0.8rem] text-muted-foreground">
             <span className="truncate">{block.caption ?? block.language}</span>
             {block.caption && <span>{block.language}</span>}
@@ -138,7 +138,7 @@ export default async function ArticlePage(props: PageProps<"/writing/[slug]">) {
   };
 
   return (
-    <main className={`${CONTAINER} pt-4 pb-8 sm:pt-6`}>
+    <main className={`${CONTAINER} pt-4 pb-24 sm:pt-6`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -148,7 +148,7 @@ export default async function ArticlePage(props: PageProps<"/writing/[slug]">) {
       <Rise>
         <Link
           href="/work/payout-ledger#writing"
-          className="font-mono text-sm text-muted-foreground lowercase transition-colors hover:text-foreground"
+          className="text-[1.05rem] text-muted-foreground transition-colors hover:text-foreground"
         >
           <span aria-hidden="true">← </span>All writing
         </Link>
@@ -157,7 +157,7 @@ export default async function ArticlePage(props: PageProps<"/writing/[slug]">) {
           {article.minutes} minute read
         </p>
         <h1
-          className={`${WIDE_TITLE} mt-3 max-w-[22ch] text-[clamp(28px,5vw,4.4rem)] text-red`}
+          className={`${TITLE} mt-3 max-w-[22ch] text-[clamp(28px,5vw,4.4rem)]`}
         >
           {article.title}
         </h1>
@@ -199,7 +199,7 @@ export default async function ArticlePage(props: PageProps<"/writing/[slug]">) {
           className="group grid max-w-[64rem] gap-x-8 gap-y-2 border-y border-border py-7 transition-colors hover:text-brand md:grid-cols-[11rem_1fr]"
         >
           <span className={`pt-2 ${LABEL_MUTED}`}>Next</span>
-          <span className="flex items-center justify-between gap-4 font-display text-[clamp(1.6rem,3vw,2.2rem)] leading-tight font-extrabold tracking-[-0.03em] text-balance">
+          <span className="flex items-center justify-between gap-4 font-display text-[clamp(1.6rem,3vw,2.2rem)] leading-tight font-bold tracking-[-0.012em] text-balance">
             {next.title}
             <span
               aria-hidden="true"

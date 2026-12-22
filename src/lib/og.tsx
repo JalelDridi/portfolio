@@ -4,8 +4,8 @@ import { profile } from "@/content";
 export const OG_SIZE = { width: 1200, height: 630 };
 
 /**
- * The card shown when a page is shared: a black ground, a red bar down the
- * left, off-white text. Satori lays this out with flexbox only, so every
+ * The card shown when a page is shared: near black on yellow, with
+ * a black bar down the left. Satori lays this out with flexbox only, so every
  * element with more than one child is `display: flex`.
  */
 export function ogCard({
@@ -23,11 +23,11 @@ export function ogCard({
         width: "100%",
         height: "100%",
         display: "flex",
-        background: "#070707",
-        color: "#ece8e1",
+        background: "#ffd02e",
+        color: "#141414",
       }}
     >
-      <div style={{ width: 96, height: "100%", background: "#e10600" }} />
+      <div style={{ width: 96, height: "100%", background: "#141414" }} />
       <div
         style={{
           flex: 1,
@@ -41,10 +41,7 @@ export function ogCard({
           style={{
             display: "flex",
             fontSize: 26,
-            letterSpacing: 4,
-            textTransform: "uppercase",
-            fontFamily: "ui-monospace, Menlo, monospace",
-            color: "#ff4a3d",
+            color: "#141414",
           }}
         >
           {eyebrow}
@@ -56,10 +53,9 @@ export function ogCard({
               fontWeight: 900,
               lineHeight: 1,
               letterSpacing: -1,
-              textTransform: "uppercase",
-              color: "#ece8e1",
+              color: "#141414",
               // The bundled font has one weight; a stroke makes it heavy.
-              WebkitTextStroke: "3px #ece8e1",
+              WebkitTextStroke: "3px #141414",
             }}
           >
             {title}
@@ -68,7 +64,7 @@ export function ogCard({
             style={{
               fontSize: 32,
               marginTop: 28,
-              color: "#9a968f",
+              color: "#33301f",
               lineHeight: 1.3,
             }}
           >
@@ -80,7 +76,7 @@ export function ogCard({
             display: "flex",
             justifyContent: "space-between",
             fontSize: 26,
-            color: "#9a968f",
+            color: "#33301f",
           }}
         >
           <div>{profile.name}</div>
