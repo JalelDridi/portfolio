@@ -1,232 +1,93 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
-import { episodes } from "../src/content";
+import { expect, test } from "@playwright/test";
+import { panels } from "../src/content";
 
-/** Opens the home page once the reel is hydrated and listening for input. */
-async function openReel(page: Page) {
+test("the home page says who I am, then shows the work", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".reel[data-ready]")).toHaveCount(1);
-}
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    /I’m Jalel\. I build the parts of an app that can’t go wrong\./,
+  );
+  await expect(
+    page.getByRole("img", { name: /Mohamed Jalel Dridi/ }),
+  ).toBeVisible();
+  const work = page.getByRole("region", { name: "Work", exact: true });
+  await expect(work.getByRole("heading", { level: 3 })).toHaveText(
+    panels.map((panel) => panel.title),
+  );
+  for (const panel of panels)
+    await expect(
+      work.getByRole("link", { name: `${panel.action}: ${panel.title}` }),
+    ).toHaveAttribute("href", panel.href);
+});
 
-test("the home page is one episode at a time, starting with Solvedblue", async ({
+test("the panels pile up on a wide screen, not with motion reduced", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Mohamed Jalel Dridi" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Solvedblue" }),
-  ).toBeVisible();
-  const list = page.getByRole("navigation", { name: "Episodes" });
-  await expect(list.getByRole("link")).toHaveCount(6);
-  await expect(
-    list.getByRole("link", { name: /eps1\.1_payoutledger\.ts/ }),
-  ).toHaveAttribute("href", "/work/payout-ledger");
+  const slot = page.locator("#work ol > li").first();
+  await expect(slot).toHaveCSS("position", "sticky");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(slot).toHaveCSS("position", "static");
 });
 
-test("pointing at or focusing an episode selects it", async ({ page }) => {
-  await openReel(page);
-  const list = page.getByRole("navigation", { name: "Episodes" });
-  await list.getByRole("link", { name: /potluck/ }).hover();
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Potluck" }),
-  ).toBeVisible();
-  await list.getByRole("link", { name: /kora/ }).focus();
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Kora" }),
-  ).toBeVisible();
-  await page.keyboard.press("ArrowDown");
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Deal Grader" }),
-  ).toBeVisible();
+test("the numbers count to their final value", async ({ page }) => {
+  await page.goto("/");
+  const number = page.getByText(/^530 to \d+$/);
+  await number.scrollIntoViewIfNeeded();
+  await expect(number).toHaveText("530 to 2");
 });
 
-test("without JavaScript the six episodes are still links", async ({
+test("without JavaScript the work, the numbers and the career are there", async ({
   browser,
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/");
+  await expect(page.getByText("530 to 2")).toBeVisible();
+  await expect(page.getByText(panels[4].line)).toBeVisible();
   await expect(
-    page.getByRole("navigation", { name: "Episodes" }).getByRole("link"),
-  ).toHaveCount(6);
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Solvedblue" }),
+    page.getByRole("heading", { level: 3, name: "Offa.com" }),
   ).toBeVisible();
-  await expect(page.getByText(episodes[0].line)).toBeVisible();
   await context.close();
 });
 
-test("with motion reduced the reel does not advance on its own", async ({
+test("the JCI panel lists my three roles and opens the site", async ({
   page,
 }) => {
+  await page.goto("/");
+  const panel = page.locator("#work article", { hasText: "JCI El Alia" });
+  await expect(panel.locator("ol li")).toHaveText([
+    /2022 Secretary General/,
+    /2024 Vice-President/,
+    /2026 President/,
+  ]);
+  await expect(
+    panel.getByRole("link", { name: /Visit the site/ }),
+  ).toHaveAttribute("href", "https://jci-el-alia.pages.dev");
+});
+
+test("with motion reduced a project page stands still", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await openReel(page);
-  await page.waitForTimeout(7000);
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Solvedblue" }),
-  ).toBeVisible();
-});
-
-test("arrow keys outside the episode list do not change the episode", async ({
-  page,
-}) => {
-  await openReel(page);
-  await page.getByRole("link", { name: "Play episode" }).focus();
-  await page.keyboard.press("ArrowDown");
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Solvedblue" }),
-  ).toBeVisible();
-  // With nothing focused, the keys go to the page, not to the list.
-  await page.evaluate(() => (document.activeElement as HTMLElement).blur());
-  await expect(page.locator("body")).toBeFocused();
-  await page.keyboard.press("ArrowDown");
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Solvedblue" }),
-  ).toBeVisible();
-});
-
-test("arrow keys with a modifier held do not move the selection", async ({
-  page,
-}) => {
-  await openReel(page);
-  const list = page.getByRole("navigation", { name: "Episodes" });
-  await list.getByRole("link", { name: /kora/ }).focus();
-  for (const key of [
-    "Alt+ArrowDown",
-    "Control+ArrowDown",
-    "Meta+ArrowUp",
-    "Shift+ArrowDown",
-  ])
-    await page.keyboard.press(key);
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Kora" }),
-  ).toBeVisible();
-  await expect(list.getByRole("link", { name: /kora/ })).toBeFocused();
-});
-
-test("the first episode is not cut on first paint, only on a change", async ({
-  page,
-}) => {
-  await openReel(page);
-  const card = page.locator(".reel-episode[data-on] .reel-card");
-  await expect(card).toHaveCSS("animation-name", "none");
-  await page
-    .getByRole("navigation", { name: "Episodes" })
-    .getByRole("link", { name: /potluck/ })
-    .hover();
-  await expect(card).toHaveCSS("animation-name", "reel-cut");
-});
-
-test("with motion reduced nothing is cut, zoomed or wiped", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await openReel(page);
-  await page
-    .getByRole("navigation", { name: "Episodes" })
-    .getByRole("link", { name: /potluck/ })
-    .hover();
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Potluck" }),
-  ).toBeVisible();
-  const on = page.locator(".reel-episode[data-on]");
-  await expect(on.locator(".reel-card")).toHaveCSS("animation-name", "none");
-  await expect(on.locator(".reel-still")).toHaveCSS("animation-name", "none");
   await page.goto("/work/potluck");
-  await expect(page.locator(".episode-head")).toHaveCSS(
-    "animation-name",
-    "none",
-  );
+  for (const part of [".episode-head", ".reveal"])
+    for (const item of await page.locator(part).all()) {
+      await expect(item).toHaveCSS("animation-name", "none");
+      await expect(item).toHaveCSS("transform", "none");
+    }
 });
 
-test("a mouse wheel on the page stops the reel", async ({ page }) => {
-  await openReel(page);
-  await page.mouse.move(400, 300);
-  await page.mouse.wheel(0, 200);
-  await page.waitForTimeout(7000);
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Solvedblue" }),
-  ).toBeVisible();
-});
-
-test("left alone, the reel moves to the next episode", async ({ page }) => {
-  await page.goto("/");
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Payout Ledger" }),
-  ).toBeVisible({ timeout: 9000 });
-});
-
-test("on a phone every episode is a card with its own link", async ({
-  browser,
-}) => {
-  const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    hasTouch: true,
-  });
-  const page = await context.newPage();
-  await page.goto("/");
-  await expect(page.getByRole("link", { name: "Play episode" })).toHaveCount(6);
-  await page
-    .getByRole("heading", { level: 2, name: "Kora" })
-    .scrollIntoViewIfNeeded();
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Kora" }),
-  ).toBeVisible();
-  // Each "Play episode" is described by its own title.
-  await expect(
-    page.getByRole("link", { name: "Play episode" }).nth(4),
-  ).toHaveAccessibleDescription("Kora");
-  await context.close();
-});
-
-test("on a phone the header scrolls away instead of covering the cards", async ({
-  browser,
-}) => {
-  const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    hasTouch: true,
-  });
-  const page = await context.newPage();
-  await page.goto("/");
-  const header = page.getByRole("banner");
-  await expect(header).toHaveCSS("position", "relative");
-  await page.evaluate(() => window.scrollTo(0, 1500));
-  await expect(header).not.toBeInViewport();
-  await context.close();
-});
-
-test("on a wide screen only the shown still and the next one load", async ({
-  page,
-}) => {
-  await openReel(page);
-  await page.waitForLoadState("networkidle");
-  const loaded = await page
-    .locator(".reel-still img")
-    .evaluateAll(
-      (images) =>
-        images.filter(
-          (image) =>
-            (image as HTMLImageElement).complete &&
-            (image as HTMLImageElement).naturalWidth > 0,
-        ).length,
-    );
-  expect(loaded).toBe(2);
-});
-
-test("the shell is dark, with four header links", async ({ page }) => {
+test("the shell is white, with four header links", async ({ page }) => {
   await page.goto("/about");
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
-    "rgb(7, 7, 7)",
+    "rgb(255, 255, 255)",
   );
   const nav = page.getByRole("navigation", { name: "Site" });
   for (const [name, href] of [
-    ["work", "/"],
-    ["about", "/about"],
-    ["cv", "/Jalel_Dridi_CV.pdf"],
-    ["contact", "/about#contact"],
+    ["Work", "/#work"],
+    ["About", "/about"],
+    ["CV", "/Jalel_Dridi_CV.pdf"],
+    ["Contact", "#contact"],
   ])
     await expect(nav.getByRole("link", { name, exact: true })).toHaveAttribute(
       "href",
@@ -234,19 +95,18 @@ test("the shell is dark, with four header links", async ({ page }) => {
     );
 });
 
-test("the changelog lists version 4.0.0, Episodes, first", async ({ page }) => {
+test("the changelog lists version 5.0.0, Plain words, first", async ({
+  page,
+}) => {
   await page.goto("/changelog");
   await expect(page.getByRole("heading", { level: 2 }).first()).toContainText(
-    "Episodes",
+    "Plain words",
   );
 });
 
-test("an episode opens its case study", async ({ page }) => {
+test("a project opens its case study", async ({ page }) => {
   await page.goto("/");
-  await page
-    .getByRole("navigation", { name: "Episodes" })
-    .getByRole("link", { name: /dealgrader/ })
-    .click();
+  await page.getByRole("link", { name: "Deal Grader", exact: true }).click();
 
   await expect(page).toHaveURL(/\/work\/deal-grader$/);
   await expect(
@@ -258,8 +118,8 @@ test("an episode opens its case study", async ({ page }) => {
   // Deal Grader and Offa.com are offline: nothing links out to them.
   await expect(page.locator('a[href*="offa.com"]')).toHaveCount(0);
 
-  await page.getByRole("link", { name: "All episodes" }).click();
-  await expect(page).toHaveURL(/:\d+\/$/);
+  await page.getByRole("link", { name: "All work" }).click();
+  await expect(page).toHaveURL(/:\d+\/#work$/);
 });
 
 test("no link points to an offa.com host", async ({ page }) => {
@@ -276,52 +136,42 @@ test("no link points to an offa.com host", async ({ page }) => {
   }
 });
 
-test("an episode page opens with its file name, title and a way back", async ({
+test("a project page opens in its own colour, with a way back", async ({
   page,
 }) => {
   await page.goto("/work/potluck");
   await expect(
     page.getByRole("heading", { level: 1, name: "Potluck" }),
   ).toBeVisible();
-  await expect(page.getByText("eps1.2_potluck.ts")).toBeVisible();
+  await expect(page.locator(".episode-head")).toHaveCSS(
+    "background-color",
+    "rgb(140, 47, 57)",
+  );
   // Nothing links out to the old Potluck site.
   await expect(page.locator('a[href*="bigpotluck.com"]')).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "All work" })).toHaveAttribute(
+    "href",
+    "/#work",
+  );
   await expect(
-    page.getByRole("link", { name: "All episodes" }),
-  ).toHaveAttribute("href", "/");
-  await expect(
-    page.getByRole("link", { name: /Next episode/ }),
+    page.getByRole("link", { name: /Next project/ }),
   ).toHaveAttribute("href", "/work/tnpay");
 });
 
-test("every episode page shows its file name, and the last leads back to the first", async ({
-  page,
-}) => {
-  for (const [path, file] of [
-    ["/work/spyder", "eps0.0_spyder.ts"],
-    ["/work/inspection-platform", "eps0.1_inspectionplatform.ts"],
-    ["/work/event-orchestrator", "eps0.2_eventorchestrator.ts"],
-  ]) {
-    await page.goto(path);
-    await expect(page.getByText(file)).toBeVisible();
-  }
+test("the last project leads back to the first", async ({ page }) => {
+  await page.goto("/work/event-orchestrator");
   await expect(
-    page.getByRole("link", { name: /Next episode/ }),
+    page.getByRole("link", { name: /Next project/ }),
   ).toHaveAttribute("href", "/work/solvedblue");
-  await page.goto("/work/solvedblue");
-  await expect(
-    page.getByRole("link", { name: /Next episode/ }),
-  ).toHaveAttribute("href", "/work/payout-ledger");
 });
 
-test("Payout Ledger is an episode with the demo, the code and the playground", async ({
+test("Payout Ledger shows the demo, the code and the playground", async ({
   page,
 }) => {
   await page.goto("/work/payout-ledger");
   await expect(
     page.getByRole("heading", { level: 1, name: "Payout Ledger" }),
   ).toBeVisible();
-  await expect(page.getByText("eps1.1_payoutledger.ts")).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Try the live demo" }),
   ).toHaveAttribute("href", "https://payout-ledger-gamma.vercel.app");
@@ -332,7 +182,7 @@ test("Payout Ledger is an episode with the demo, the code and the playground", a
     page.getByRole("button", { name: "Send it twice" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /Next episode/ }),
+    page.getByRole("link", { name: /Next project/ }),
   ).toHaveAttribute("href", "/work/potluck");
 });
 
@@ -515,15 +365,22 @@ test("every link has a destination", async ({ page }) => {
     .getByRole("link")
     .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
 
-  // The header, the six episodes, the play link and the earlier episodes.
+  // The header, the five panels, the other projects and the contact links.
   expect(hrefs.length).toBeGreaterThanOrEqual(15);
   for (const href of hrefs) {
     expect(href).toMatch(/^(https:\/\/|mailto:|\/|#)/);
   }
 });
 
-// The site is dark only: each path is scanned once.
-for (const path of ["/", "/about", "/work/potluck", "/work/payout-ledger"]) {
+// The site is light only: each path is scanned once.
+for (const path of [
+  "/",
+  "/about",
+  "/work/potluck",
+  "/work/payout-ledger",
+  "/changelog",
+  "/writing/webhooks-in-any-order",
+]) {
   test(`no detectable accessibility violations on ${path}`, async ({
     page,
   }) => {
@@ -626,9 +483,7 @@ test("recordings wait until they are near the screen", async ({ browser }) => {
   await context.close();
 });
 
-test("the about section shows the portrait, the story and live clocks", async ({
-  page,
-}) => {
+test("the about section shows the portrait and the story", async ({ page }) => {
   await page.goto("/about");
   const about = page.locator("#about");
 
@@ -638,8 +493,6 @@ test("the about section shows the portrait, the story and live clocks", async ({
   await expect(
     about.getByText("I started on the infrastructure side"),
   ).toBeVisible();
-  // Each clock shows a real time once the browser has one.
-  await expect(about.getByText(/^\d{2}:\d{2}$/)).toHaveCount(4);
 });
 
 test("the about page gathers everything that is not work, in order", async ({
@@ -656,24 +509,7 @@ test("the about page gathers everything that is not work, in order", async ({
     page
       .locator("main section")
       .evaluateAll((sections) => sections.map((section) => section.id)),
-  ).resolves.toEqual([
-    "about",
-    "experience",
-    "skills",
-    "leadership",
-    "writing",
-    "contact",
-  ]);
-  // Section titles are off-white: red is for episode titles.
-  for (const title of await page.locator("main section h2").all())
-    await expect(title).toHaveCSS("color", "rgb(236, 232, 225)");
-  // No Bab leftovers: no Arabic words.
-  await expect(page.locator('main [lang="ar"]')).toHaveCount(0);
-  await expect(
-    page.getByRole("link", {
-      name: "Twenty-five payouts, a balance that covers ten",
-    }),
-  ).toHaveAttribute("href", "/writing/twenty-five-payouts-a-balance-for-ten");
+  ).resolves.toEqual(["about", "experience", "skills", "leadership"]);
 });
 
 test("the leadership section lists the three JCI roles in order", async ({
@@ -728,17 +564,16 @@ test("an article opens from Payout Ledger and links to its sources", async ({
 test("the changelog lists the current version first and is linked from the footer", async ({
   page,
 }) => {
-  // The home page's footer holds the contact links; any other page's, the changelog.
   await page.goto("/work/kora");
   await page
     .getByRole("contentinfo")
-    .getByRole("link", { name: "changelog" })
+    .getByRole("link", { name: "Changelog" })
     .click();
   await expect(page).toHaveURL(/\/changelog$/);
   await expect(
     page.getByRole("heading", { level: 1, name: "Changelog" }),
   ).toBeVisible();
-  await expect(page.locator("main ol li").first()).toContainText("4.0.0");
+  await expect(page.locator("main ol li").first()).toContainText("5.0.0");
 });
 
 test("the home page footer links to GitHub, LinkedIn and email", async ({
@@ -747,9 +582,9 @@ test("the home page footer links to GitHub, LinkedIn and email", async ({
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
   for (const [name, href] of [
-    ["github", "https://github.com/JalelDridi"],
-    ["linkedin", "https://www.linkedin.com/in/mohamed-jalel-dridi"],
-    ["email", "mailto:med.jalel.dridi@gmail.com"],
+    ["GitHub", "https://github.com/JalelDridi"],
+    ["LinkedIn", "https://www.linkedin.com/in/mohamed-jalel-dridi"],
+    ["Email", "mailto:med.jalel.dridi@gmail.com"],
   ])
     await expect(
       footer.getByRole("link", { name, exact: true }),
